@@ -8,7 +8,7 @@ The guides live in **[Discussions](../../discussions)**, so anyone can add their
 
 | Guide | What it covers |
 |---|---|
-| [Best LiDAR and point cloud software for surveyors (2026)](../../discussions) | Registration, SLAM, drone LiDAR, free tools, point cloud to CAD/Revit, and phone LiDAR apps, with a table for every type of job |
+| [Best LiDAR and point cloud software for surveyors (2026)](https://github.com/Dominic-Bowkett/surveying-tech/discussions/1) | Registration, SLAM, drone LiDAR, free tools, point cloud to CAD/Revit, and phone LiDAR apps, with a table for every type of job |
 
 ## House rules
 
