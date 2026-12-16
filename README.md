@@ -9,6 +9,7 @@ Read them on the web at **[dominic-bowkett.github.io/surveying-tech](https://dom
 | Guide | Web page | Discussion |
 |---|---|---|
 | Best LiDAR and point cloud software for surveyors (2026): registration, SLAM, drone LiDAR, free tools, point cloud to CAD/Revit and phone apps | [Read the guide](https://dominic-bowkett.github.io/surveying-tech/lidar-software-for-surveyors/) | [Comment](https://github.com/Dominic-Bowkett/surveying-tech/discussions/1) |
+| Best floor plan software (2026): magicplan, PlanUp, online tools, capture services and free open-source floor plan software on GitHub | [Read the guide](https://dominic-bowkett.github.io/surveying-tech/floor-plan-software/) | [Comment](https://github.com/Dominic-Bowkett/surveying-tech/discussions/2) |
 
 ## House rules
 
