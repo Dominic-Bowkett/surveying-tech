@@ -13,7 +13,8 @@ Read them on the web at **[dominic-bowkett.github.io/surveying-tech](https://dom
 ## House rules
 
 - Real experience beats marketing. If you have used a product on a job, say what worked and what didn't.
-- No affiliate links and no sales pitches, please.
+- No affiliate links or sales pitches in comments, please.
+- Disclosure: some guides contain a few clearly marked Amazon affiliate links for hardware. As an Amazon Associate I earn from qualifying purchases. No software maker pays to be included.
 - Prices change often and most professional software is sold by quote, so treat any figure here as a rough guide and check with the vendor.
 
 ## About
