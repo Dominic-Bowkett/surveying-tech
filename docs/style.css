@@ -1,0 +1,136 @@
+/* Surveying Tech: one stylesheet for the guide site (GitHub Pages). */
+:root {
+  --ink-light: #1d2321;
+  --ink-dark: #e6ebe8;
+  --muted-light: #56615c;
+  --muted-dark: #a3ada8;
+  --paper-light: #fbfaf7;
+  --paper-dark: #141816;
+  --panel-light: #ffffff;
+  --panel-dark: #1c211f;
+  --line-light: #dfe2dc;
+  --line-dark: #2f3532;
+  --accent-light: #0b6b55;
+  --accent-dark: #5fd3b3;
+  --head-light: #eef3ef;
+  --head-dark: #222a26;
+
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --paper: var(--paper-light);
+  --panel: var(--panel-light);
+  --line: var(--line-light);
+  --accent: var(--accent-light);
+  --head: var(--head-light);
+
+  @media (prefers-color-scheme: dark) {
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --paper: var(--paper-dark);
+    --panel: var(--panel-dark);
+    --line: var(--line-dark);
+    --accent: var(--accent-dark);
+    --head: var(--head-dark);
+  }
+
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 1.0625rem; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header.site, footer.site, main, nav.crumbs {
+  inline-size: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+header.site {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  align-items: center; justify-content: space-between;
+  padding-block: 1rem; border-block-end: 1px solid var(--line);
+}
+.brand { font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+header.site nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+header.site nav a { color: var(--muted); text-decoration: none; padding-block: 0.4rem; }
+header.site nav a:hover { color: var(--accent); }
+nav.crumbs { padding-block-start: 1rem; font-size: 0.9rem; color: var(--muted); }
+
+main { padding-block: 1.5rem 3rem; }
+.guide > :not(.table-wrap):not(hr) { max-inline-size: 46rem; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.7rem); margin-block: 0.5rem 1.25rem; }
+h2 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); margin-block: 2.75rem 0.75rem; scroll-margin-block-start: 1rem; }
+h3 { font-size: 1.2rem; }
+p, li { text-wrap: pretty; }
+.kicker { color: var(--muted); font-size: 0.92rem; margin: 0; }
+.lede { font-size: 1.2rem; color: var(--muted); max-inline-size: 44rem; }
+hr { border: 0; border-block-start: 1px solid var(--line); margin-block: 2.5rem; }
+blockquote {
+  margin: 1.5rem 0; padding: 1rem 1.25rem;
+  border-inline-start: 4px solid var(--accent);
+  background: var(--panel); border-radius: 0 0.5rem 0.5rem 0;
+}
+blockquote p { margin: 0; }
+code { font-size: 0.9em; }
+
+/* Tables: scroll sideways in their own box, stack into cards when narrow. */
+.table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  margin-block: 1.25rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--panel);
+  container-type: inline-size;
+}
+table { border-collapse: separate; border-spacing: 0; inline-size: 100%; font-size: 0.97rem; }
+th, td { text-align: start; vertical-align: top; padding: 0.7rem 0.9rem; border-block-end: 1px solid var(--line); }
+thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--head); font-weight: 700; white-space: nowrap; }
+tbody tr:last-child td { border-block-end: 0; }
+tbody td:first-child { font-weight: 500; }
+tbody tr:hover td { background: color-mix(in oklab, var(--head) 55%, transparent); }
+
+@container (width < 34rem) {
+  table, thead, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { padding: 0.6rem 0.9rem; border-block-end: 1px solid var(--line); }
+  tbody tr:last-child { border-block-end: 0; }
+  td { border: 0; padding: 0.2rem 0; }
+  td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--muted); }
+  td:first-child { font-size: 1.05rem; padding-block-end: 0.35rem; }
+  td:first-child::before { content: none; }
+  tbody tr:hover td { background: none; }
+}
+
+.talk {
+  margin-block-start: 3rem; padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line); border-radius: 0.75rem; background: var(--panel);
+}
+.talk h2 { margin-block-start: 0; }
+.button {
+  display: inline-block; margin-block-start: 0.5rem; padding: 0.65rem 1.1rem;
+  border-radius: 999px; background: var(--accent); color: var(--paper);
+  font-weight: 700; text-decoration: none;
+}
+
+.hero { padding-block: 1.5rem 0.5rem; }
+.cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.cards a {
+  display: flex; flex-direction: column; gap: 0.4rem; block-size: 100%;
+  padding: 1.25rem; border: 1px solid var(--line); border-radius: 0.75rem;
+  background: var(--panel); color: var(--ink); text-decoration: none;
+}
+.cards a:hover { border-color: var(--accent); }
+.cards strong { color: var(--accent); font-size: 1.1rem; }
+.cards span { color: var(--muted); }
+
+footer.site { padding-block: 1.5rem 3rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }

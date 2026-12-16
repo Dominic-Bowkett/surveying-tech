@@ -2,13 +2,13 @@
 
 Plain-English comparisons of the software, apps and kit that surveyors, energy assessors and retrofit professionals actually use, kept up to date and open for comment.
 
-The guides live in **[Discussions](../../discussions)**, so anyone can add their own experience, correct something, or ask a question underneath.
+Read them on the web at **[dominic-bowkett.github.io/surveying-tech](https://dominic-bowkett.github.io/surveying-tech/)**. Each guide is also a **[Discussion](https://github.com/Dominic-Bowkett/surveying-tech/discussions)**, so anyone can add their own experience, correct something, or ask a question underneath.
 
 ## Guides so far
 
-| Guide | What it covers |
-|---|---|
-| [Best LiDAR and point cloud software for surveyors (2026)](https://github.com/Dominic-Bowkett/surveying-tech/discussions/1) | Registration, SLAM, drone LiDAR, free tools, point cloud to CAD/Revit, and phone LiDAR apps, with a table for every type of job |
+| Guide | Web page | Discussion |
+|---|---|---|
+| Best LiDAR and point cloud software for surveyors (2026): registration, SLAM, drone LiDAR, free tools, point cloud to CAD/Revit and phone apps | [Read the guide](https://dominic-bowkett.github.io/surveying-tech/lidar-software-for-surveyors/) | [Comment](https://github.com/Dominic-Bowkett/surveying-tech/discussions/1) |
 
 ## House rules
 
