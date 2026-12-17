@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Best U-value calculators (2026) | Surveying Tech</title>
+<meta name="description" content="Compare UK U-value calculators, thermal bridge and moisture tools, with costs, worked calculations and EPC evidence requirements.">
+<meta name="author" content="Dominic Bowkett">
+<link rel="canonical" href="https://dominic-bowkett.github.io/surveying-tech/u-value-calculators/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Best U-value calculators (2026) | Surveying Tech">
+<meta property="og:description" content="Compare UK U-value calculators, thermal bridge and moisture tools, with costs, worked calculations and EPC evidence requirements.">
+<meta property="og:url" content="https://dominic-bowkett.github.io/surveying-tech/u-value-calculators/">
+<meta property="og:site_name" content="Surveying Tech">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://dominic-bowkett.github.io/surveying-tech/style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Best U-value calculators (2026)","description":"Compare UK U-value calculators, thermal bridge and moisture tools, with costs, worked calculations and EPC evidence requirements.","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Person","name":"Dominic Bowkett","url":"https://www.dombowkett.com/","sameAs":["https://github.com/Dominic-Bowkett"]},"publisher":{"@type":"Person","name":"Dominic Bowkett","url":"https://www.dombowkett.com/","sameAs":["https://github.com/Dominic-Bowkett"]},"mainEntityOfPage":"https://dominic-bowkett.github.io/surveying-tech/u-value-calculators/","inLanguage":"en-GB","discussionUrl":"https://github.com/Dominic-Bowkett/surveying-tech/discussions/4"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Surveying Tech","item":"https://dominic-bowkett.github.io/surveying-tech/"},{"@type":"ListItem","position":2,"name":"Best U-value calculators (2026)","item":"https://dominic-bowkett.github.io/surveying-tech/u-value-calculators/"}]}]</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="https://dominic-bowkett.github.io/surveying-tech/">Surveying Tech</a>
+  <nav aria-label="Site"><a href="https://dominic-bowkett.github.io/surveying-tech/">Guides</a><a href="https://github.com/Dominic-Bowkett/surveying-tech/discussions">Discussions</a><a href="https://www.dombowkett.com/">Dominic Bowkett</a></nav>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://dominic-bowkett.github.io/surveying-tech/">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">Best U-value calculators (2026)</span></nav>
+<main id="main">
+<article class="guide">
+<p class="kicker">Guide · Updated <time datetime="2026-12-17">17 December 2026</time> · By <a href="https://www.dombowkett.com/">Dominic Bowkett</a></p>
+<h1>Best U-value calculators (2026): UK element calculations, thermal bridges, moisture tools and EPC evidence</h1>
+<p>U-value calculators can look interchangeable until you ask what the result is for. Comparing insulation thicknesses, supporting an EPC input and investigating moisture in an old wall are different jobs. A calculator that handles one may give you very little help with another.</p>
+<p>This is my vendor-neutral comparison of U-value calculators and building physics tools for UK survey and retrofit work in 2026. I'm Dominic Bowkett, a UK building surveyor and domestic energy assessor (<a href="https://www.dombowkett.com/">dombowkett.com</a>). The recommendations are based on published documentation, not a claim that I've personally tested every package. Product names link to each maker's own page or GitHub repo.</p>
+<blockquote>
+<p><strong>Short version:</strong> I'd shortlist <strong>BuildDesk U</strong> and <strong>Elmhurst U-Value Calculator</strong> for regular UK element calculations. <strong>Recticel U-Value Calculator</strong> is useful for indicative product comparisons, while <strong>Ubakus</strong> helps explain build-ups visually. <strong>THERM</strong> is for detailed two-dimensional heat flow; <strong>WUFI</strong> is for time-dependent heat and moisture modelling. None gives you automatic permission to replace an RdSAP default.</p>
+</blockquote>
+<hr>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#quick-picks">Quick picks</a></li>
+<li><a href="#how-a-u-value-calculation-job-flows">How a U-value calculation job flows</a></li>
+<li><a href="#1-professional-uk-u-value-calculators">Professional UK U-value calculators</a></li>
+<li><a href="#2-free-and-browser-based-comparisons">Free and browser-based comparisons</a></li>
+<li><a href="#3-construction-details-that-change-the-answer">Construction details that change the answer</a></li>
+<li><a href="#4-thermal-bridges-and-two-dimensional-modelling">Thermal bridges and two-dimensional modelling</a></li>
+<li><a href="#5-condensation-and-moisture-assessment">Condensation and moisture assessment</a></li>
+<li><a href="#6-using-calculated-u-values-in-epc-and-retrofit-work">Using calculated U-values in EPC and retrofit work</a></li>
+<li><a href="#which-software-for-which-job">Which software for which job</a></li>
+<li><a href="#data-and-file-formats-cheat-sheet">Data and file formats cheat sheet</a></li>
+<li><a href="#rough-cost-bands">Rough cost bands</a></li>
+<li><a href="#buying-checklist">Buying checklist</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#related-guides">Related guides</a></li>
+<li><a href="#over-to-you">Over to you</a></li>
+</ol>
+<hr>
+<h2 id="quick-picks">Quick picks</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Quick picks (table 1)"><table>
+<thead>
+<tr>
+<th>If you need...</th>
+<th>Look at first</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="If you need...">Repeated element calculations with reusable constructions</td>
+<td data-label="Look at first"><strong><a href="https://builddesk.co.uk/software/builddesk-u/">BuildDesk U</a></strong></td>
+<td data-label="Why">Materials library, editable constructions, illustrated reports and condensation analysis</td>
+</tr>
+<tr>
+<td data-label="If you need...">Online calculations alongside Design SAP</td>
+<td data-label="Look at first"><strong><a href="https://www.elmhurstenergy.co.uk/u-value-calculator/">Elmhurst U-Value Calculator</a></strong></td>
+<td data-label="Why">Online access, reports, templates and integration with Elmhurst's SAP software</td>
+</tr>
+<tr>
+<td data-label="If you need...">A quick comparison using a manufacturer's insulation</td>
+<td data-label="Look at first"><strong><a href="https://www.recticelinsulation.com/en-gb/u-value-calculator">Recticel U-Value Calculator</a></strong></td>
+<td data-label="Why">Free wall, roof and floor calculator, explicitly described as indicative</td>
+</tr>
+<tr>
+<td data-label="If you need...">A visual explanation of layers and timber interruptions</td>
+<td data-label="Look at first"><strong><a href="https://www.ubakus.de/en/r-value-calculator/">Ubakus</a></strong></td>
+<td data-label="Why">Browser interface showing construction layers, U-value and moisture-related outputs</td>
+</tr>
+<tr>
+<td data-label="If you need...">Detailed heat flow through a junction</td>
+<td data-label="Look at first"><strong><a href="https://windows.lbl.gov/therm-software-downloads">THERM</a></strong></td>
+<td data-label="Why">Two-dimensional finite-element modelling with temperatures and heat-flux results</td>
+</tr>
+<tr>
+<td data-label="If you need...">A wall's moisture behaviour through changing weather</td>
+<td data-label="Look at first"><strong><a href="https://wufi.de/en/">WUFI</a></strong></td>
+<td data-label="Why">Transient heat and moisture calculations using material and climate data</td>
+</tr>
+<tr>
+<td data-label="If you need...">Evidence to overwrite an EPC default</td>
+<td data-label="Look at first">Scheme guidance and a competent calculation</td>
+<td data-label="Why">The software output must satisfy the evidence rules for that particular property</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a small practice, I would choose the reporting and checking workflow before the largest materials library. Ask a supplier to demonstrate a wall with timber interruptions and a ground floor, then ask for the complete calculation report. Those examples reveal more than a simple insulation-board demonstration.</p>
+<h2 id="how-a-u-value-calculation-job-flows">How a U-value calculation job flows</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="How a U-value calculation job flows (table 2)"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Typical tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Step">1. Establish the purpose</td>
+<td data-label="What happens">Identify design, EPC, retrofit or investigation requirements</td>
+<td data-label="Typical tools">Brief, applicable regulations and assessment conventions</td>
+</tr>
+<tr>
+<td data-label="Step">2. Record the construction</td>
+<td data-label="What happens">Identify each layer, thickness, cavities and interruptions</td>
+<td data-label="Typical tools">Drawings, site notes, photographs and product evidence</td>
+</tr>
+<tr>
+<td data-label="Step">3. Choose the method</td>
+<td data-label="What happens">Match the calculation to the element and its heat-flow paths</td>
+<td data-label="Typical tools">Appropriate standards, BR 443 and specialist advice</td>
+</tr>
+<tr>
+<td data-label="Step">4. Calculate</td>
+<td data-label="What happens">Enter materials, geometry, surface conditions and corrections</td>
+<td data-label="Typical tools">Element calculator or specialist model</td>
+</tr>
+<tr>
+<td data-label="Step">5. Check</td>
+<td data-label="What happens">Compare the inputs with the actual construction and investigate differences</td>
+<td data-label="Typical tools">Independent review and a simple arithmetic check where applicable</td>
+</tr>
+<tr>
+<td data-label="Step">6. Issue and retain</td>
+<td data-label="What happens">Save a dated report, assumptions and editable calculation</td>
+<td data-label="Typical tools">PDF, native project and evidence folder</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decide how much of the construction you actually know before opening the calculator. An assumed cavity width can be reasonable for an early design option, but it needs identifying as an assumption. It cannot quietly become a measured fact in the final report.</p>
+<h2 id="1-professional-uk-u-value-calculators">1. Professional UK U-value calculators</h2>
+<p>I'd start by trying these two products on constructions similar to your own work. BuildDesk is a Windows application with detailed element presentation. Elmhurst's calculator is online and connects with its Design SAP workflow.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="1. Professional UK U-value calculators (table 3)"><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Useful features in the maker's documentation</th>
+<th>Working arrangement</th>
+<th>What to establish before buying</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Software"><strong><a href="https://builddesk.co.uk/software/builddesk-u/">BuildDesk U</a></strong></td>
+<td data-label="Useful features in the maker's documentation">Materials database, custom constructions, illustrated PDF output, thermal mass and condensation risk calculations</td>
+<td data-label="Working arrangement">Windows desktop; the maker lists Windows 11 support</td>
+<td data-label="What to establish before buying">Current calculation standards, catalogue updates and licence terms</td>
+</tr>
+<tr>
+<td data-label="Software"><strong><a href="https://www.elmhurstenergy.co.uk/u-value-calculator/">Elmhurst U-Value Calculator</a></strong></td>
+<td data-label="Useful features in the maker's documentation">Templates, output reports, kappa-value calculation, manufacturer materials and Design SAP integration</td>
+<td data-label="Working arrangement">Online through Access Elmhurst</td>
+<td data-label="What to establish before buying">Standalone licence versus inclusion in a Design SAP package</td>
+</tr>
+</tbody>
+</table></div>
+<p>BuildDesk's <a href="https://builddesk.co.uk/software/builddesk-u/u-value/">features documentation</a> describes both custom materials and saved user constructions. That is useful when a practice repeatedly specifies the same wall. Record who maintains each saved construction, its revision and the sources of its material properties.</p>
+<p>Elmhurst describes an annual licence and inclusion with its Premium Design SAP 10 licence. Check the current package rather than buying the calculator twice. Its <a href="https://www.elmhurstenergy.co.uk/u-value-calculator/">product page</a> also says manufacturers must provide a certificate or report to support materials added to the database. You still need to select the correct product and thickness.</p>
+<p>Neither a polished printout nor a familiar supplier name proves that the model represents your building. Ask which standard and edition cover the proposed construction. Some BuildDesk web material still refers to older BR 443 editions, so I would request confirmation of the installed version's methods instead of assuming the website wording settles it.</p>
+<p><strong>My take:</strong> Elmhurst is worth considering first if Design SAP is already part of your work. BuildDesk is worth a trial when element calculations and their reports are a substantial job in their own right.</p>
+<h2 id="2-free-and-browser-based-comparisons">2. Free and browser-based comparisons</h2>
+<p>Free access is useful for an early question such as whether a thicker board might fit within a roof build-up. It is less useful if the result cannot be reproduced or the report omits the assumptions your reviewer needs.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="2. Free and browser-based comparisons (table 4)"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Useful starting point</th>
+<th>Important limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tool"><strong><a href="https://www.recticelinsulation.com/en-gb/u-value-calculator">Recticel U-Value Calculator</a></strong></td>
+<td data-label="Useful starting point">Comparing walls, roofs and floors using the manufacturer's insulation</td>
+<td data-label="Important limitation">Recticel calls the online results indicative and directs formal requests to technical services</td>
+</tr>
+<tr>
+<td data-label="Tool"><strong><a href="https://www.ubakus.de/en/r-value-calculator/">Ubakus</a></strong></td>
+<td data-label="Useful starting point">Building up layers visually, including studs or rafters, and exploring thermal behaviour</td>
+<td data-label="Important limitation">Commercial-use terms and German calculation conventions need attention</td>
+</tr>
+<tr>
+<td data-label="Tool"><strong><a href="https://www.elmhurstenergy.co.uk/u-value-calculator/">Elmhurst U-Value Calculator</a></strong></td>
+<td data-label="Useful starting point">A time-limited trial of a professional UK workflow</td>
+<td data-label="Important limitation">A trial is not a permanent free commercial licence</td>
+</tr>
+</tbody>
+</table></div>
+<p>Recticel's <a href="https://www.recticelinsulation.com/en-gb/u-value-calculator">own page</a> currently describes the calculator as being in beta following updates. It asks users to obtain a more formal calculation and condensation analysis from technical services. I would keep its online output with an option study, then obtain the project-specific document before relying on the specification.</p>
+<p>Ubakus's <a href="https://www.ubakus.de/en/r-value-calculator/">calculator documentation</a> identifies DIN EN ISO 6946 for commercial U-value calculations and German standards for its moisture and drying-reserve assessments. The shared ISO reference is helpful, but it does not make every default or compliance comparison suitable for a UK submission. Check commercial access separately from educational or demonstration access.</p>
+<p><strong>Tip:</strong> save the input layers with the result. A screenshot showing only “U = 0.18” tells the next person almost nothing about the construction you calculated.</p>
+<h2 id="3-construction-details-that-change-the-answer">3. Construction details that change the answer</h2>
+<p>A U-value describes heat transfer through a complete element, in W/m²K. Thermal conductivity, lambda, describes a material, in W/mK. Thermal resistance, R, is expressed in m²K/W. Confusing those quantities is an easy way to produce an impressive-looking but unusable calculation.</p>
+<p>For a simple homogeneous layer, R equals thickness in metres divided by conductivity. The reciprocal of total resistance gives the uncorrected U-value of an appropriate simple layered construction. Real elements can need additional treatment for interruptions, fixings, air spaces or ground contact. <a href="https://builddesk.co.uk/software/builddesk-u/understanding-u-values/">BuildDesk's explanation</a> sets out the meaning of U-value and temperature difference.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="3. Construction details that change the answer (table 5)"><table>
+<thead>
+<tr>
+<th>Detail</th>
+<th>Why it changes the calculation</th>
+<th>Evidence or question to retain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Detail">Insulation product and thickness</td>
+<td data-label="Why it changes the calculation">Conductivity and installed depth determine layer resistance</td>
+<td data-label="Evidence or question to retain">Exact product data and thickness, not just “PIR”</td>
+</tr>
+<tr>
+<td data-label="Detail">Timber studs or rafters</td>
+<td data-label="Why it changes the calculation">Heat flows through timber as well as insulation</td>
+<td data-label="Evidence or question to retain">Member dimensions and the justified timber fraction</td>
+</tr>
+<tr>
+<td data-label="Detail">Mortar joints</td>
+<td data-label="Why it changes the calculation">Masonry is not necessarily a uniform block layer</td>
+<td data-label="Evidence or question to retain">Block and mortar properties and joint treatment</td>
+</tr>
+<tr>
+<td data-label="Detail">Cavities and ventilation</td>
+<td data-label="Why it changes the calculation">Air-space resistance depends on its conditions</td>
+<td data-label="Evidence or question to retain">Is the cavity unventilated, ventilated or outside the thermal envelope?</td>
+</tr>
+<tr>
+<td data-label="Detail">Metal fixings or framing</td>
+<td data-label="Why it changes the calculation">Conductive paths may require corrections or detailed modelling</td>
+<td data-label="Evidence or question to retain">Type, dimensions, spacing and applicable calculation method</td>
+</tr>
+<tr>
+<td data-label="Detail">Ground floors</td>
+<td data-label="Why it changes the calculation">Ground heat transfer depends on geometry and boundary conditions</td>
+<td data-label="Evidence or question to retain">Floor area, exposed perimeter and floor construction</td>
+</tr>
+<tr>
+<td data-label="Detail">Windows and rooflights</td>
+<td data-label="Why it changes the calculation">Centre-pane performance differs from the complete product</td>
+<td data-label="Evidence or question to retain">Whole-unit value and appropriate supporting documentation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here is a deliberately simplified arithmetic check, not a specification or an EPC input. Assume one insulation layer is 0.100 m thick with conductivity 0.025 W/mK. Assume all remaining layers and surface resistances together contribute 0.50 m²K/W. There are no repeating bridges, cavities needing special treatment, fixings or ground effects in this illustration.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="3. Construction details that change the answer (table 6)"><table>
+<thead>
+<tr>
+<th>Illustrative quantity</th>
+<th>Calculation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Illustrative quantity">Insulation resistance</td>
+<td data-label="Calculation">0.100 ÷ 0.025</td>
+<td data-label="Result">4.00 m²K/W</td>
+</tr>
+<tr>
+<td data-label="Illustrative quantity">Total resistance</td>
+<td data-label="Calculation">4.00 + 0.50</td>
+<td data-label="Result">4.50 m²K/W</td>
+</tr>
+<tr>
+<td data-label="Illustrative quantity">Uncorrected U-value</td>
+<td data-label="Calculation">1 ÷ 4.50</td>
+<td data-label="Result">About 0.222 W/m²K</td>
+</tr>
+<tr>
+<td data-label="Illustrative quantity">With 120 mm of the same insulation</td>
+<td data-label="Calculation">1 ÷ ((0.120 ÷ 0.025) + 0.50)</td>
+<td data-label="Result">About 0.189 W/m²K</td>
+</tr>
+</tbody>
+</table></div>
+<p>This check can reveal a millimetres-to-metres mistake or a conductivity entered in the wrong field. It does not validate a framed wall calculation. If two programs disagree, compare their full inputs and correction settings before deciding either program is wrong.</p>
+<p><strong>My take:</strong> uncertainty about a concealed layer deserves more attention than an extra decimal place in the answer.</p>
+<h2 id="4-thermal-bridges-and-two-dimensional-modelling">4. Thermal bridges and two-dimensional modelling</h2>
+<p>An element U-value does not describe every junction around that element. The extra heat loss at a wall-to-floor junction, for example, needs its own treatment. Repeating bridges within an element and junction thermal bridges are related subjects, but they are not interchangeable entries.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="4. Thermal bridges and two-dimensional modelling (table 7)"><table>
+<thead>
+<tr>
+<th>Tool or approach</th>
+<th>What it examines</th>
+<th>What you must still establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tool or approach"><strong><a href="https://windows.lbl.gov/therm-software-downloads">THERM</a></strong></td>
+<td data-label="What it examines">Two-dimensional conduction and radiation through a drawn section</td>
+<td data-label="What you must still establish">Geometry, material properties, boundary conditions and the reporting method</td>
+</tr>
+<tr>
+<td data-label="Tool or approach"><strong><a href="https://builddesk.co.uk/software/builddesk-u/">BuildDesk U</a></strong></td>
+<td data-label="What it examines">Element calculations, including framed-construction presentation</td>
+<td data-label="What you must still establish">Whether the specific interruption lies within the supported calculation method</td>
+</tr>
+<tr>
+<td data-label="Tool or approach">An applicable published junction detail</td>
+<td data-label="What it examines">A documented detail and its associated performance</td>
+<td data-label="What you must still establish">Whether the building actually follows that detail and its scope</td>
+</tr>
+<tr>
+<td data-label="Tool or approach">Specialist thermal-bridge calculation</td>
+<td data-label="What it examines">Junction heat flow and associated results</td>
+<td data-label="What you must still establish">Assessor competence, dimensions, conventions and a reproducible report</td>
+</tr>
+</tbody>
+</table></div>
+<p>Berkeley Lab's <a href="https://windows.lbl.gov/therm-software-downloads">THERM download page</a> explains its finite-element solver and results, including temperatures, heat flux and U-factors. It lists version 7.8.80 and a newer 8.1 beta. The maker explicitly advises against using that beta for conventional thermal modelling while it is being tested.</p>
+<p>A heat-flow plot can help explain a cold corner. Its interpretation depends on the model boundaries and reference dimensions. A psi-value calculation also needs the appropriate subtraction of the adjoining elements' heat flow; reading a number from a colour plot is not enough.</p>
+<p><strong>Tip:</strong> if you are buying software for psi-value work, ask for training on the calculation and reporting conventions as well as the drawing controls.</p>
+<h2 id="5-condensation-and-moisture-assessment">5. Condensation and moisture assessment</h2>
+<p>Insulation changes temperatures within a construction. That makes moisture assessment relevant, especially where the proposed work changes how an existing wall dries. A low calculated U-value does not establish that the construction is suitable.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="5. Condensation and moisture assessment (table 8)"><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Published moisture capability</th>
+<th>How I would position it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Software"><strong><a href="https://builddesk.co.uk/software/builddesk-u/">BuildDesk U</a></strong></td>
+<td data-label="Published moisture capability">Monthly surface and interstitial condensation analysis, described against BS 5250 and BS EN ISO 13788</td>
+<td data-label="How I would position it">A defined simplified assessment, with its assumptions recorded</td>
+</tr>
+<tr>
+<td data-label="Software"><strong><a href="https://www.ubakus.de/en/r-value-calculator/">Ubakus</a></strong></td>
+<td data-label="Published moisture capability">Moisture and drying-reserve outputs under the German standards named in its documentation</td>
+<td data-label="How I would position it">Visual investigation; establish suitability before using for UK design evidence</td>
+</tr>
+<tr>
+<td data-label="Software"><strong><a href="https://wufi.de/en/">WUFI</a></strong></td>
+<td data-label="Published moisture capability">Transient coupled heat and moisture transport under local climate conditions</td>
+<td data-label="How I would position it">Detailed investigation where time-dependent wetting and drying need modelling</td>
+</tr>
+</tbody>
+</table></div>
+<p>BuildDesk's <a href="https://builddesk.co.uk/software/builddesk-u/condensation-risk/">condensation documentation</a> describes climate inputs, humidity classes and monthly results. Fraunhofer's <a href="https://wufi.de/en/">WUFI documentation</a> describes time-dependent calculations for materials and multilayer components. These outputs answer different questions.</p>
+<p>For an existing wall, I would first ask about water sources: rain penetration, defective gutters, ground moisture, plumbing leaks and indoor humidity. Those observations help define a useful modelling brief. A calculation cannot confirm that a leaking gutter has been repaired or that an assumed external coating is vapour permeable.</p>
+<p>A specialist model also needs defensible material properties and climate data. If those are uncertain, ask the modeller to show how plausible changes affect the conclusion. This is particularly useful where opening up is limited and the proposed insulation is difficult to reverse.</p>
+<p><strong>My take:</strong> use a moisture specialist when the design question exceeds your competence or the simplified method's scope. Buying a more complicated program does not close those gaps.</p>
+<h2 id="6-using-calculated-u-values-in-epc-and-retrofit-work">6. Using calculated U-values in EPC and retrofit work</h2>
+<p>Before entering a calculated U-value into an EPC assessment, check what evidence the conventions require.</p>
+<p><a href="https://bregroup.com/documents/d/bre-group/rdsap-conventions-v12-2-mhclg-approved">RdSAP conventions version 12.2</a>, applicable from 6 August 2026, address U-value entry in convention 3.08. Existing-element defaults must not be overwritten without the specified evidence. The convention refers to BR 443 and requires evidence applicable to the property, not a generic calculation for a similar house.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="6. Using calculated U-values in EPC and retrofit work (table 9)"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Appropriate next step</th>
+<th>What is insufficient on its own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Situation">Ordinary existing-dwelling assessment</td>
+<td data-label="Appropriate next step">Apply the current RdSAP conventions and scheme guidance</td>
+<td data-label="What is insufficient on its own">Preference for a more favourable value</td>
+</tr>
+<tr>
+<td data-label="Situation">Building-control evidence exists</td>
+<td data-label="Appropriate next step">Check that it correctly defines the construction and calculated U-value</td>
+<td data-label="What is insufficient on its own">Approval paperwork with no relevant construction detail</td>
+</tr>
+<tr>
+<td data-label="Situation">A separate calculation is supplied</td>
+<td data-label="Appropriate next step">Confirm that it was produced or verified by someone with suitable expertise and experience</td>
+<td data-label="What is insufficient on its own">A software brand or an unsigned result</td>
+</tr>
+<tr>
+<td data-label="Situation">Only part of a wall is insulated</td>
+<td data-label="Appropriate next step">Follow the convention's treatment using alternative walls or extensions where appropriate</td>
+<td data-label="What is insufficient on its own">Applying the improved value to the entire wall</td>
+</tr>
+<tr>
+<td data-label="Situation">Retrofit options are being compared</td>
+<td data-label="Appropriate next step">Keep existing evidence and proposed specifications distinct</td>
+<td data-label="What is insufficient on its own">Presenting a proposed layer as already installed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The convention lists routes for demonstrating suitable expertise, including recognised competency schemes and specified assessor memberships. It does not say that any person with access to a calculator can overwrite a default. Ask your accreditation scheme where a case is unclear and keep its response with the assessment.</p>
+<p>Avoid copying an illustrative manufacturer build-up into an existing property's file unless the evidence establishes that construction. In retrofit work, label the baseline and each proposed option clearly, including the revision used. The designer and coordinator should be able to see which figures describe the building now.</p>
+<p><strong>Tip:</strong> the calculation report, construction evidence and reason for using a non-default value should be easy to find together during an audit.</p>
+<h2 id="which-software-for-which-job">Which software for which job</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Which software for which job (table 10)"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Starting point</th>
+<th>Deliverable to ask for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Job">Regular UK wall and roof calculations</td>
+<td data-label="Starting point">BuildDesk U or Elmhurst U-Value Calculator</td>
+<td data-label="Deliverable to ask for">Full element report with properties and corrections</td>
+</tr>
+<tr>
+<td data-label="Job">Early insulation-product comparison</td>
+<td data-label="Starting point">Recticel U-Value Calculator</td>
+<td data-label="Deliverable to ask for">Clearly labelled indicative options</td>
+</tr>
+<tr>
+<td data-label="Job">Explaining a construction to a client</td>
+<td data-label="Starting point">Ubakus or illustrated BuildDesk output</td>
+<td data-label="Deliverable to ask for">Labelled section with assumptions</td>
+</tr>
+<tr>
+<td data-label="Job">New-dwelling SAP support</td>
+<td data-label="Starting point">Element calculator accepted for the assessment workflow</td>
+<td data-label="Deliverable to ask for">Traceable U-values tied to the specification revision</td>
+</tr>
+<tr>
+<td data-label="Job">Existing-dwelling EPC input</td>
+<td data-label="Starting point">RdSAP conventions, evidence and competent calculation</td>
+<td data-label="Deliverable to ask for">Property-specific evidence supporting any overwrite</td>
+</tr>
+<tr>
+<td data-label="Job">Detailed junction assessment</td>
+<td data-label="Starting point">THERM with appropriate expertise</td>
+<td data-label="Deliverable to ask for">Calculation report and editable model</td>
+</tr>
+<tr>
+<td data-label="Job">Moisture-sensitive retrofit</td>
+<td data-label="Starting point">Appropriate moisture assessment, potentially WUFI</td>
+<td data-label="Deliverable to ask for">Assumptions, climate, sensitivity checks and interpretation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-and-file-formats-cheat-sheet">Data and file formats cheat sheet</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Data and file formats cheat sheet (table 11)"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it preserves</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Item">PDF calculation report</td>
+<td data-label="What it preserves">A fixed record for review and issue</td>
+<td data-label="What to check">Layers, units, dates, corrections and author</td>
+</tr>
+<tr>
+<td data-label="Item">Native project file</td>
+<td data-label="What it preserves">The editable construction or specialist model</td>
+<td data-label="What to check">Software version and access after the licence ends</td>
+</tr>
+<tr>
+<td data-label="Item">Product technical documentation</td>
+<td data-label="What it preserves">Declared properties and product identity</td>
+<td data-label="What to check">Applicable thickness, conditions and document revision</td>
+</tr>
+<tr>
+<td data-label="Item">Spreadsheet or CSV</td>
+<td data-label="What it preserves">A schedule of elements and results</td>
+<td data-label="What to check">Units, element IDs and whether values are rounded</td>
+</tr>
+<tr>
+<td data-label="Item">Drawing or section</td>
+<td data-label="What it preserves">Geometry and construction arrangement</td>
+<td data-label="What to check">Match its revision to the calculation</td>
+</tr>
+<tr>
+<td data-label="Item">Climate and material datasets</td>
+<td data-label="What it preserves">Specialist-model inputs</td>
+<td data-label="What to check">Source, location, suitability and permitted use</td>
+</tr>
+</tbody>
+</table></div>
+<p>A PDF is usually the simplest handover, but retain the editable file too. A later change to a fixing arrangement or insulation specification is easier to review when the original inputs remain available.</p>
+<h2 id="rough-cost-bands">Rough cost bands</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Rough cost bands (table 12)"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Typical commitment</th>
+<th>Examples and qualifications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Band">Free indicative tool</td>
+<td data-label="Typical commitment">No calculator fee</td>
+<td data-label="Examples and qualifications">Recticel's online tool; formal project advice is a separate step</td>
+</tr>
+<tr>
+<td data-label="Band">Trial or restricted access</td>
+<td data-label="Typical commitment">Limited duration or usage rights</td>
+<td data-label="Examples and qualifications">Elmhurst trial; Ubakus access depends on purpose and plan</td>
+</tr>
+<tr>
+<td data-label="Band">Professional element calculator</td>
+<td data-label="Typical commitment">Low hundreds of pounds annually for Elmhurst; other products by current tariff</td>
+<td data-label="Examples and qualifications">Allow for renewal and training; obtain current BuildDesk terms</td>
+</tr>
+<tr>
+<td data-label="Band">Specialist modelling</td>
+<td data-label="Typical commitment">Licence terms and training depend on the product</td>
+<td data-label="Examples and qualifications">WUFI editions and modelling expertise</td>
+</tr>
+<tr>
+<td data-label="Band">Specialist assignment</td>
+<td data-label="Typical commitment">Project-specific quotation</td>
+<td data-label="Examples and qualifications">Junction or moisture analysis with a defined report</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are purchasing categories, not price quotations. Compare the cost of preparing and checking a usable report. A free tool that requires substantial reworking may be poor value for repeated commercial jobs.</p>
+<h2 id="buying-checklist">Buying checklist</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Buying checklist (table 13)"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Question">Which constructions and methods does this version support?</td>
+<td data-label="Why it matters">A general wall calculator may not cover the difficult detail</td>
+</tr>
+<tr>
+<td data-label="Question">Can I show where every material property came from?</td>
+<td data-label="Why it matters">A reviewer needs to follow the evidence</td>
+</tr>
+<tr>
+<td data-label="Question">Are timber, fixings, cavities and ground effects treated appropriately?</td>
+<td data-label="Why it matters">Omissions can change the result</td>
+</tr>
+<tr>
+<td data-label="Question">Can the report show assumptions and corrections?</td>
+<td data-label="Why it matters">The final number alone cannot be checked</td>
+</tr>
+<tr>
+<td data-label="Question">Is commercial use included?</td>
+<td data-label="Why it matters">Free demonstration access may have different terms</td>
+</tr>
+<tr>
+<td data-label="Question">Can I keep projects after cancelling?</td>
+<td data-label="Why it matters">Calculations may need revisiting years later</td>
+</tr>
+<tr>
+<td data-label="Question">Who updates templates and materials?</td>
+<td data-label="Why it matters">Reuse can spread an outdated assumption</td>
+</tr>
+<tr>
+<td data-label="Question">What support covers calculation questions?</td>
+<td data-label="Why it matters">Installation help and building-physics advice are different services</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="faq">FAQ</h2>
+<p><strong>What is the best U-value calculator for UK surveyors?</strong></p>
+<p>I'd shortlist BuildDesk U and Elmhurst U-Value Calculator for regular professional work. Choose after checking the supported constructions, reports and licence against your actual workload.</p>
+<p><strong>Is there a free U-value calculator?</strong></p>
+<p>Yes. Recticel provides a free online calculator but labels its results indicative. Check Ubakus's current access and commercial-use terms rather than assuming all browser use is free.</p>
+<p><strong>Can I use a calculated U-value in RdSAP?</strong></p>
+<p>Only when the applicable conventions and evidence requirements permit it. Convention 3.08 in version 12.2 requires property-specific supporting evidence and addresses suitable expertise.</p>
+<p><strong>Does using professional software make a U-value acceptable for an EPC?</strong></p>
+<p>No. The report still needs to represent the property and meet the applicable evidence requirements. Convention 3.08 addresses both the supporting documents and the expertise of the person producing or verifying the calculation.</p>
+<p><strong>Does a condensation calculation prove that insulation is safe?</strong></p>
+<p>It addresses the conditions and processes included in that method. Existing defects, uncertain materials and moisture sources still need investigation, and some projects require more detailed modelling.</p>
+<p><strong>Are U-values and psi-values the same?</strong></p>
+<p>No. U-values describe element heat transfer per unit area; psi-values describe the additional linear heat transfer associated with junctions. Keep their units and assessment inputs separate.</p>
+<h2 id="related-guides">Related guides</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Related guides (table 14)"><table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>Useful if you are...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/floor-plan-software/">Floor plan software</a></td>
+<td data-label="Useful if you are...">Recording dimensions and element geometry</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://www.dominicbowkett.com/journal/retrofit-assessment-cost/">Retrofit assessment costs</a></td>
+<td data-label="Useful if you are...">Planning the wider assessment rather than one calculation</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://www.dominicbowkett.com/services/epc/">EPC services</a></td>
+<td data-label="Useful if you are...">Looking for a domestic energy assessment</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="over-to-you">Over to you</h2>
+<ol>
+<li>Which calculator do you use, and what makes its reports useful?</li>
+<li>Which construction details have needed a different tool or specialist advice?</li>
+<li>What would you add to the evidence checklist for an auditable calculation?</li>
+</ol>
+<p>I'll fold the best answers back into the post and credit you.</p>
+<p><em>Last checked: December 2026. Vendor-neutral: no software maker has paid to be included. Product names are trademarks of their owners.</em></p>
+
+<aside class="talk"><h2 id="comments">Comments and corrections</h2><p>This guide is also a GitHub discussion, so anyone can add their experience or put me right. <a class="button" href="https://github.com/Dominic-Bowkett/surveying-tech/discussions/4">Join the discussion on GitHub</a></p></aside>
+</article>
+</main>
+<footer class="site">
+  <p>Surveying Tech is written by <a href="https://www.dombowkett.com/">Dominic Bowkett</a>, a UK building surveyor and domestic energy assessor (RPSA). Vendor-neutral: no software maker pays to be included. As an Amazon Associate I earn from qualifying purchases; affiliate links are marked where they appear. Text shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names are trademarks of their owners.</p>
+  <p><a href="https://github.com/Dominic-Bowkett/surveying-tech">Source and discussions on GitHub</a></p>
+</footer>
+</body>
+</html>

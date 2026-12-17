@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>UK property data APIs (2026) | Surveying Tech</title>
+<meta name="description" content="Compare UK property data APIs for EPCs, addresses, sales, planning and floods, with geographic coverage, licensing and matching checks.">
+<meta name="author" content="Dominic Bowkett">
+<link rel="canonical" href="https://dominic-bowkett.github.io/surveying-tech/uk-property-data-apis/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UK property data APIs (2026) | Surveying Tech">
+<meta property="og:description" content="Compare UK property data APIs for EPCs, addresses, sales, planning and floods, with geographic coverage, licensing and matching checks.">
+<meta property="og:url" content="https://dominic-bowkett.github.io/surveying-tech/uk-property-data-apis/">
+<meta property="og:site_name" content="Surveying Tech">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://dominic-bowkett.github.io/surveying-tech/style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"UK property data APIs (2026)","description":"Compare UK property data APIs for EPCs, addresses, sales, planning and floods, with geographic coverage, licensing and matching checks.","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Person","name":"Dominic Bowkett","url":"https://www.dombowkett.com/","sameAs":["https://github.com/Dominic-Bowkett"]},"publisher":{"@type":"Person","name":"Dominic Bowkett","url":"https://www.dombowkett.com/","sameAs":["https://github.com/Dominic-Bowkett"]},"mainEntityOfPage":"https://dominic-bowkett.github.io/surveying-tech/uk-property-data-apis/","inLanguage":"en-GB","discussionUrl":"https://github.com/Dominic-Bowkett/surveying-tech/discussions/6"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Surveying Tech","item":"https://dominic-bowkett.github.io/surveying-tech/"},{"@type":"ListItem","position":2,"name":"UK property data APIs (2026)","item":"https://dominic-bowkett.github.io/surveying-tech/uk-property-data-apis/"}]}]</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="https://dominic-bowkett.github.io/surveying-tech/">Surveying Tech</a>
+  <nav aria-label="Site"><a href="https://dominic-bowkett.github.io/surveying-tech/">Guides</a><a href="https://github.com/Dominic-Bowkett/surveying-tech/discussions">Discussions</a><a href="https://www.dombowkett.com/">Dominic Bowkett</a></nav>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://dominic-bowkett.github.io/surveying-tech/">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">UK property data APIs (2026)</span></nav>
+<main id="main">
+<article class="guide">
+<p class="kicker">Guide · Updated <time datetime="2026-12-17">17 December 2026</time> · By <a href="https://www.dombowkett.com/">Dominic Bowkett</a></p>
+<h1>UK property data APIs (2026): EPCs, addresses, recorded sales, planning and flood data compared</h1>
+<p>Property data is easy to collect and surprisingly easy to attach to the wrong building. A postcode can cover several properties, a certificate can describe an earlier layout, and a service labelled "UK" may only cover England and Wales. The licence can change between columns in the same download.</p>
+<p>This is my guide to UK property data APIs for surveyors, energy assessors and developers in 2026. It covers address matching, EPCs, recorded sales, planning constraints and flood information, with the limits that matter when you put the results in a job file. I'm Dominic Bowkett, a UK building surveyor and domestic energy assessor (<a href="https://www.dombowkett.com/">dombowkett.com</a>). Product names link to each maker's own page or GitHub repo.</p>
+<blockquote>
+<p><strong>Short version:</strong> use <strong>OS Places API</strong> for address-level matching, <strong>OS Open UPRN</strong> for linking identifiers to locations, and the official <strong>Energy performance of buildings data</strong> service for England and Wales certificates. Add <strong>HM Land Registry Price Paid Data</strong>, <strong>Planning Data</strong> and <strong>Environment Agency flood-monitoring API</strong> for the questions they actually answer. Keep the source, date, geographic coverage and licence with each result.</p>
+</blockquote>
+<hr>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#quick-picks">Quick picks</a></li>
+<li><a href="#how-a-property-data-job-flows">How a property data job flows</a></li>
+<li><a href="#1-addresses-postcodes-and-uprns">Addresses, postcodes and UPRNs</a></li>
+<li><a href="#2-epc-and-energy-certificate-data">EPC and energy certificate data</a></li>
+<li><a href="#3-recorded-sales-and-property-history">Recorded sales and property history</a></li>
+<li><a href="#4-planning-and-heritage-constraints">Planning and heritage constraints</a></li>
+<li><a href="#5-flood-warnings-and-environmental-context">Flood warnings and environmental context</a></li>
+<li><a href="#6-licensing-storage-and-dependable-integrations">Licensing, storage and dependable integrations</a></li>
+<li><a href="#which-data-for-which-job">Which data for which job</a></li>
+<li><a href="#data-formats-cheat-sheet">Data formats cheat sheet</a></li>
+<li><a href="#rough-cost-bands">Rough cost bands</a></li>
+<li><a href="#choosing-checklist">Choosing checklist</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#related-guides">Related guides</a></li>
+<li><a href="#over-to-you">Over to you</a></li>
+</ol>
+<h2 id="quick-picks">Quick picks</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Quick picks (table 1)"><table>
+<thead>
+<tr>
+<th>If you need...</th>
+<th>Look at first</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="If you need...">An address and its UPRN</td>
+<td data-label="Look at first"><strong><a href="https://docs.os.uk/os-apis/accessing-os-apis/os-places-api">OS Places API</a></strong></td>
+<td data-label="Why">Address search with lifecycle information; API key required</td>
+</tr>
+<tr>
+<td data-label="If you need...">A location for an existing UPRN</td>
+<td data-label="Look at first"><strong><a href="https://www.ordnancesurvey.co.uk/products/os-open-uprn">OS Open UPRN</a></strong></td>
+<td data-label="Why">Open identifier and coordinate data for Great Britain</td>
+</tr>
+<tr>
+<td data-label="If you need...">Postcode validation or broad area context</td>
+<td data-label="Look at first"><strong><a href="https://postcodes.io/">Postcodes.io</a></strong></td>
+<td data-label="Why">Free postcode API without authentication; not a property address directory</td>
+</tr>
+<tr>
+<td data-label="If you need...">Historic energy certificate records</td>
+<td data-label="Look at first"><strong><a href="https://get-energy-performance-data.communities.gov.uk/">Energy performance of buildings data</a></strong></td>
+<td data-label="Why">Official bulk downloads and developer APIs for England and Wales</td>
+</tr>
+<tr>
+<td data-label="If you need...">Recorded sale transactions</td>
+<td data-label="Look at first"><strong><a href="https://www.gov.uk/guidance/about-the-price-paid-data">HM Land Registry Price Paid Data</a></strong></td>
+<td data-label="Why">Downloadable records and linked-data access for England and Wales</td>
+</tr>
+<tr>
+<td data-label="If you need...">Initial planning-constraint screening</td>
+<td data-label="Look at first"><strong><a href="https://www.planning.data.gov.uk/docs">Planning Data</a></strong></td>
+<td data-label="Why">Consistent access to English planning datasets, with coverage gaps</td>
+</tr>
+<tr>
+<td data-label="If you need...">Current flood alerts and gauge observations</td>
+<td data-label="Look at first"><strong><a href="https://environment.data.gov.uk/flood-monitoring/doc/reference">Environment Agency flood-monitoring API</a></strong></td>
+<td data-label="Why">Open operational information, distinct from long-term property risk</td>
+</tr>
+</tbody>
+</table></div>
+<p>I would start with the property's identity before buying more datasets. An accurate answer about the flat upstairs is still the wrong answer. Make the matched address visible to the person reviewing the output, including the flat number and any alternative building name.</p>
+<h2 id="how-a-property-data-job-flows">How a property data job flows</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="How a property data job flows (table 2)"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Typical tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Step">1. Identify</td>
+<td data-label="What happens">Confirm the unit, address and country</td>
+<td data-label="Typical tools">Address lookup and the client's instruction</td>
+</tr>
+<tr>
+<td data-label="Step">2. Match</td>
+<td data-label="What happens">Record the UPRN and coordinate source</td>
+<td data-label="Typical tools">OS Places API or an existing verified identifier</td>
+</tr>
+<tr>
+<td data-label="Step">3. Retrieve</td>
+<td data-label="What happens">Ask each source a defined question</td>
+<td data-label="Typical tools">Certificate API, sales download, planning query</td>
+</tr>
+<tr>
+<td data-label="Step">4. Check</td>
+<td data-label="What happens">Review dates, missing records and conflicting matches</td>
+<td data-label="Typical tools">Original register pages and source metadata</td>
+</tr>
+<tr>
+<td data-label="Step">5. Retain</td>
+<td data-label="What happens">Save permitted evidence and attribution</td>
+<td data-label="Typical tools">Job database or dated evidence folder</td>
+</tr>
+<tr>
+<td data-label="Step">6. Report</td>
+<td data-label="What happens">Separate facts, screening flags and unanswered questions</td>
+<td data-label="Typical tools">Survey notes and report template</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep the date of the underlying event as well as the date you downloaded it. A certificate lodged years ago and retrieved this morning is still historic evidence. For a converted building, retain the rejected matches too: that makes it much easier to explain why one certificate was selected over another.</p>
+<h2 id="1-addresses-postcodes-and-uprns">1. Addresses, postcodes and UPRNs</h2>
+<p>These services solve different matching problems. The <a href="https://docs.os.uk/os-apis/accessing-os-apis/os-places-api">OS Places documentation</a> describes address search across the United Kingdom, Jersey, Guernsey and the Isle of Man. OS Open UPRN has narrower Great Britain coverage and contains identifiers and coordinates, not a free list of postal addresses.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="1. Addresses, postcodes and UPRNs (table 3)"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>What you get</th>
+<th>Coverage</th>
+<th>Important limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Service"><strong><a href="https://docs.os.uk/os-apis/accessing-os-apis/os-places-api">OS Places API</a></strong></td>
+<td data-label="What you get">Address records, UPRNs and property lifecycle information</td>
+<td data-label="Coverage">UK and named Crown Dependencies</td>
+<td data-label="Important limit">Licensed address data; geographic search has island-specific limits</td>
+</tr>
+<tr>
+<td data-label="Service"><strong><a href="https://www.ordnancesurvey.co.uk/products/os-open-uprn">OS Open UPRN</a></strong></td>
+<td data-label="What you get">UPRN with British National Grid and latitude/longitude coordinates</td>
+<td data-label="Coverage">Great Britain</td>
+<td data-label="Important limit">No address text; includes locations beyond occupied homes</td>
+</tr>
+<tr>
+<td data-label="Service"><strong><a href="https://postcodes.io/">Postcodes.io</a></strong></td>
+<td data-label="What you get">Postcode lookup, coordinates and administrative geography</td>
+<td data-label="Coverage">UK postcode dataset, with documented territorial exceptions</td>
+<td data-label="Important limit">Postcode-centroid location, not the individual front door</td>
+</tr>
+</tbody>
+</table></div>
+<p>The difference affects spatial searches. A postcode centroid may fall outside the conservation area even when the house is inside it. Flats can share a location while having different identifiers. Matching the nearest point is therefore a candidate-selection method, not proof that you have found the right unit.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="1. Addresses, postcodes and UPRNs (table 4)"><table>
+<thead>
+<tr>
+<th>Geographic label</th>
+<th>What it means here</th>
+<th>Check before combining</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Geographic label">England</td>
+<td data-label="What it means here">Planning Data's national remit</td>
+<td data-label="Check before combining">Local authority and dataset completeness</td>
+</tr>
+<tr>
+<td data-label="Geographic label">England and Wales</td>
+<td data-label="What it means here">The certificate and Price Paid services in this guide</td>
+<td data-label="Check before combining">Do not apply their missing results to Scotland</td>
+</tr>
+<tr>
+<td data-label="Geographic label">Great Britain</td>
+<td data-label="What it means here">OS Open UPRN coverage</td>
+<td data-label="Check before combining">Northern Ireland requires another matching source</td>
+</tr>
+<tr>
+<td data-label="Geographic label">United Kingdom</td>
+<td data-label="What it means here">A broader address or postcode service</td>
+<td data-label="Check before combining">Country-specific attributes and coordinate systems</td>
+</tr>
+<tr>
+<td data-label="Geographic label">Crown Dependencies</td>
+<td data-label="What it means here">Separately named coverage in some services</td>
+<td data-label="Check before combining">Do not assume all coordinates or operations are available</td>
+</tr>
+</tbody>
+</table></div>
+<p>Postcodes.io documents British National Grid coordinates for Great Britain and Irish National Grid coordinates for Northern Ireland. It says Channel Islands and Isle of Man coordinate fields may be null or blank. OS Places separately says Jersey and Guernsey records have zero coordinates for its geographic search operations. These are different products with different limitations.</p>
+<p>For developers considering self-hosting, the <a href="https://github.com/ideal-postcodes/postcodes.io">Postcodes.io repository</a> was checked on 16 December 2026.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="1. Addresses, postcodes and UPRNs (table 5)"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>GitHub stars</th>
+<th>Last push</th>
+<th>Software licence</th>
+<th>Archived?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Project"><strong>Postcodes.io</strong></td>
+<td data-label="GitHub stars">1,427</td>
+<td data-label="Last push">5 December 2026</td>
+<td data-label="Software licence">MIT</td>
+<td data-label="Archived?">No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Its upstream datasets retain their own terms. The licence on an API's code does not license every record it serves.</p>
+<p><strong>My take:</strong> use postcode lookup to help someone enter an address or choose an area. Use a confirmed property identifier and suitable coordinates for a property-level decision.</p>
+<h2 id="2-epc-and-energy-certificate-data">2. EPC and energy certificate data</h2>
+<p>The current official service is called Energy performance of buildings data. It provides domestic and non-domestic EPC data and Display Energy Certificate data for England and Wales, including certificates registered since 2008. Historic records may have expired or been replaced.</p>
+<p>The <a href="https://get-energy-performance-data.communities.gov.uk/guidance/energy-certificate-data-apis">current API guidance</a> says developers obtain a bearer token through GOV.UK One Login. Older examples using the former site's authentication should not be copied into a new integration without checking them.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="2. EPC and energy certificate data (table 6)"><table>
+<thead>
+<tr>
+<th>Service or route</th>
+<th>Useful for</th>
+<th>Access</th>
+<th>What to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Service or route"><strong><a href="https://get-energy-performance-data.communities.gov.uk/">Energy performance of buildings data</a></strong></td>
+<td data-label="Useful for">Certificate searches and repeatable research</td>
+<td data-label="Access">Developer API with bearer token</td>
+<td data-label="What to verify">Current schema, matching fields and certificate dates</td>
+</tr>
+<tr>
+<td data-label="Service or route">Bulk certificate download</td>
+<td data-label="Useful for">Portfolio analysis and local matching</td>
+<td data-label="Access">CSV download after sign-in</td>
+<td data-label="What to verify">Release date, exclusions and handling of replacements</td>
+</tr>
+<tr>
+<td data-label="Service or route">Individual certificate register</td>
+<td data-label="Useful for">Checking the certificate for one instructed property</td>
+<td data-label="Access">Public register route</td>
+<td data-label="What to verify">Address, certificate identity and current status</td>
+</tr>
+<tr>
+<td data-label="Service or route">Scottish certificate route</td>
+<td data-label="Useful for">Work on Scottish properties</td>
+<td data-label="Access">Separate register identified by the official service</td>
+<td data-label="What to verify">Separate access and reuse arrangements</td>
+</tr>
+</tbody>
+</table></div>
+<p>An older EPC can help you prepare questions about heating, extensions or insulation. It cannot establish what is behind the wall today. Keep historic certificate descriptions apart from observations made during your inspection. A discrepancy is something to investigate, rather than a reason to copy whichever figure looks more plausible.</p>
+<p>Under the <a href="https://get-energy-performance-data.communities.gov.uk/guidance/licensing-restrictions">licensing restrictions</a>, non-address fields, including UPRNs, are under the Open Government Licence v3.0. Address and postcode fields have a separate OS and Royal Mail notice permitting specified uses related to building energy performance. Sharing those address fields for a permitted purpose requires the notice to accompany them.</p>
+<p>That distinction matters if you plan to reuse an EPC download as the address directory for an unrelated product. Technical access to the CSV does not give unrestricted reuse rights. Check the proposed use against the notice before building around it.</p>
+<p><strong>Tip:</strong> save the certificate identifier, inspection or assessment date where supplied, lodgement date and match method. Do not let a database's "latest imported" timestamp choose the certificate for you.</p>
+<h2 id="3-recorded-sales-and-property-history">3. Recorded sales and property history</h2>
+<p>HM Land Registry Price Paid Data records transactions submitted for registration in England and Wales. It is useful background for understanding a property's sale history, but it does not provide the current title register, boundaries or evidence of present condition.</p>
+<p>The <a href="https://www.gov.uk/guidance/about-the-price-paid-data">official guidance</a> explains the exclusions, address fields and monthly corrections. It also warns that the most recent months are incomplete because registration follows completion.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="3. Recorded sales and property history (table 7)"><table>
+<thead>
+<tr>
+<th>Source or access route</th>
+<th>Best use</th>
+<th>Update handling</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Source or access route"><strong><a href="https://www.gov.uk/guidance/about-the-price-paid-data">HM Land Registry Price Paid Data</a></strong></td>
+<td data-label="Best use">Recorded transaction history</td>
+<td data-label="Update handling">Monthly publication</td>
+<td data-label="Limit">England and Wales; excluded transaction types remain</td>
+</tr>
+<tr>
+<td data-label="Source or access route">Complete or yearly files</td>
+<td data-label="Best use">Building a repeatable local dataset</td>
+<td data-label="Update handling">Download a current snapshot</td>
+<td data-label="Limit">Large files need suitable storage and parsing</td>
+</tr>
+<tr>
+<td data-label="Source or access route">Monthly change files</td>
+<td data-label="Best use">Maintaining an existing database</td>
+<td data-label="Update handling">Apply additions, changes and deletions</td>
+<td data-label="Limit">Appending every row produces wrong histories</td>
+</tr>
+<tr>
+<td data-label="Source or access route">Linked-data or report-builder route</td>
+<td data-label="Best use">Targeted searches</td>
+<td data-label="Update handling">Follow service query limits</td>
+<td data-label="Limit">Broad searches can time out</td>
+</tr>
+</tbody>
+</table></div>
+<p>The raw download uses separate primary and secondary address fields. Those distinctions matter for flats. A building name without its secondary unit can join several sales to one supposed property. The standard Price Paid columns do not provide a UPRN, so a UPRN join needs an additional matching process rather than a renamed column.</p>
+<p>Keep the transaction identifier as the record key. An address can have several legitimate sales, while a correction can alter an earlier entry. The monthly status flag tells you whether to add, change or delete a record. A process that only inserts rows will eventually double-count or retain withdrawn information.</p>
+<p>The data is available for commercial and non-commercial reuse under the Open Government Licence, with the publisher's acknowledgement requirements. That is separate from the licence for a paid address-matching service you use alongside it. Preserve both sources in a combined result.</p>
+<p><strong>My take:</strong> use recorded sales as dated background. Ask for title evidence through the appropriate route when the actual question concerns ownership, rights or boundaries.</p>
+<h2 id="4-planning-and-heritage-constraints">4. Planning and heritage constraints</h2>
+<p>Planning Data collects and standardises planning and housing datasets for England. Its <a href="https://www.planning.data.gov.uk/about/">about page</a> explicitly says coverage is incomplete. The API can help flag conservation areas, listed-building records and other designations, but an empty result cannot clear a property of constraints.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="4. Planning and heritage constraints (table 8)"><table>
+<thead>
+<tr>
+<th>Service or query</th>
+<th>Useful result</th>
+<th>Good next step</th>
+<th>Avoid concluding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Service or query"><strong><a href="https://www.planning.data.gov.uk/docs">Planning Data</a></strong></td>
+<td data-label="Useful result">Standardised entities and source references</td>
+<td data-label="Good next step">Open the source record</td>
+<td data-label="Avoid concluding">That every authority has supplied everything</td>
+</tr>
+<tr>
+<td data-label="Service or query">Point intersection</td>
+<td data-label="Useful result">Designations intersecting a coordinate</td>
+<td data-label="Good next step">Check the point and relevant geometry</td>
+<td data-label="Avoid concluding">That a postcode represents the whole site</td>
+</tr>
+<tr>
+<td data-label="Service or query">Site polygon query</td>
+<td data-label="Useful result">Records intersecting a defined site</td>
+<td data-label="Good next step">Review boundary and coordinate system</td>
+<td data-label="Avoid concluding">That a rough polygon is a legal boundary</td>
+</tr>
+<tr>
+<td data-label="Service or query">Planning application records</td>
+<td data-label="Useful result">Available application entries</td>
+<td data-label="Good next step">Check the authority's own register and documents</td>
+<td data-label="Avoid concluding">That the national feed is a complete planning history</td>
+</tr>
+<tr>
+<td data-label="Service or query">Bulk dataset download</td>
+<td data-label="Useful result">Repeatable local spatial screening</td>
+<td data-label="Good next step">Record the dataset date and licence</td>
+<td data-label="Avoid concluding">That downloaded data stays current indefinitely</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://www.planning.data.gov.uk/docs">API documentation</a> describes coordinate and geometry searches, WGS84 geometry inputs and bulk downloads. It also records November 2026 changes: entity search counts cap at 10,000, and large spatial searches have additional pagination limits. Build against the current documentation rather than assuming that increasing an offset will eventually return everything.</p>
+<p>For a survey preparation sheet, I would show the designation, source reference and date checked beside the question it raises. "Check extent of listed-building entry" is a useful next action. A green "no restrictions" badge generated from a partial search is not.</p>
+<p>Planning applications also need interpretation. An application entry, a permission, a discharged condition and evidence that work was completed are different records. None should be silently substituted for another. Building control completion information is another question again.</p>
+<p><strong>Tip:</strong> keep an explicit "not covered or not checked" result alongside "records found" and "no records returned". It prevents missing coverage from looking like a successful clearance.</p>
+<h2 id="5-flood-warnings-and-environmental-context">5. Flood warnings and environmental context</h2>
+<p>The Environment Agency flood-monitoring API exposes flood alerts, warnings, warning areas and measurements from monitoring stations. Its <a href="https://environment.data.gov.uk/flood-monitoring/doc/reference">documentation</a> provides the Open Government Licence terms and a required attribution statement.</p>
+<p>This is operational information. Current warnings and gauge readings answer different questions from long-term flood probability, historic property flooding or whether insurance is available.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="5. Flood warnings and environmental context (table 9)"><table>
+<thead>
+<tr>
+<th>Service or information</th>
+<th>What it answers</th>
+<th>What to retain</th>
+<th>What it does not establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Service or information"><strong><a href="https://environment.data.gov.uk/flood-monitoring/doc/reference">Environment Agency flood-monitoring API</a></strong></td>
+<td data-label="What it answers">Which published warnings or observations are available now?</td>
+<td data-label="What to retain">Query, area and time returned</td>
+<td data-label="What it does not establish">Comprehensive UK property flood risk</td>
+</tr>
+<tr>
+<td data-label="Service or information">Warning area</td>
+<td data-label="What it answers">Which geographic area does this alert concern?</td>
+<td data-label="What to retain">Area identifier and geometry</td>
+<td data-label="What it does not establish">That every building inside is currently flooded</td>
+</tr>
+<tr>
+<td data-label="Service or information">Gauge reading</td>
+<td data-label="What it answers">What did this instrument report?</td>
+<td data-label="What to retain">Station, measure, units and observation time</td>
+<td data-label="What it does not establish">Flood depth at the inspected property</td>
+</tr>
+<tr>
+<td data-label="Service or information">Long-term risk dataset</td>
+<td data-label="What it answers">What does that particular model describe?</td>
+<td data-label="What to retain">Model date, scenario and spatial coverage</td>
+<td data-label="What it does not establish">The answer from a live-warning endpoint</td>
+</tr>
+<tr>
+<td data-label="Service or information">Site evidence</td>
+<td data-label="What it answers">What was visible during inspection?</td>
+<td data-label="What to retain">Photos, levels where measured and limitations</td>
+<td data-label="What it does not establish">A complete flood history</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some water-level observations use a local station datum; others use a national height reference. A numerical value without its units and datum can be misleading. Nor does the latest published reading necessarily mean the instrument was observed seconds ago. The documentation distinguishes measurement frequency from transmission frequency.</p>
+<p>The main Environment Agency warning service is for England; do not market this integration as a complete four-nation warning service. The documentation separately points to an England-and-Wales flood forecast service, which should not be confused with the warning and station endpoints.</p>
+<p>The API does not guarantee a service level and says it should not be relied on for safety-critical applications. A survey scheduling dashboard can display a warning and link to official advice. It should not authorise safe access to a flooded site.</p>
+<p><strong>My take:</strong> label the feature "current flood information", with the observation time visible. Reserve "flood risk assessment" for work that actually addresses the relevant hazards and evidence.</p>
+<h2 id="6-licensing-storage-and-dependable-integrations">6. Licensing, storage and dependable integrations</h2>
+<p>An API key controls access to a service. Software and data licences govern what you can do with its code and returned material. Your integration may involve all three, with different rules for internal use, sharing with a client and public publication.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="6. Licensing, storage and dependable integrations (table 10)"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Verified licence position</th>
+<th>Practical consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Source"><strong><a href="https://get-energy-performance-data.communities.gov.uk/">Energy performance of buildings data</a></strong></td>
+<td data-label="Verified licence position">Non-address data under OGL v3; address fields separately restricted</td>
+<td data-label="Practical consequence">Keep field-level reuse rules</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://www.gov.uk/guidance/about-the-price-paid-data">HM Land Registry Price Paid Data</a></strong></td>
+<td data-label="Verified licence position">OGL reuse with publisher conditions</td>
+<td data-label="Practical consequence">Preserve attribution and apply corrections</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://www.planning.data.gov.uk/docs">Planning Data</a></strong></td>
+<td data-label="Verified licence position">Open licence and attribution attached to each dataset</td>
+<td data-label="Practical consequence">Check the dataset, not only the website footer</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://environment.data.gov.uk/flood-monitoring/doc/reference">Environment Agency flood-monitoring API</a></strong></td>
+<td data-label="Verified licence position">OGL, no registration, specified attribution</td>
+<td data-label="Practical consequence">Carry the acknowledgement into the output</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://docs.os.uk/os-apis/accessing-os-apis/os-places-api">OS Places API</a></strong></td>
+<td data-label="Verified licence position">Licensed address service</td>
+<td data-label="Practical consequence">Confirm storage, sharing and charging terms for your use</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://www.ordnancesurvey.co.uk/products/os-open-uprn">OS Open UPRN</a></strong></td>
+<td data-label="Verified licence position">Free OS OpenData product under OGL</td>
+<td data-label="Practical consequence">Keep product acknowledgement and applicable exclusions</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://postcodes.io/">Postcodes.io</a></strong></td>
+<td data-label="Verified licence position">MIT code; multiple upstream datasets</td>
+<td data-label="Practical consequence">Check upstream data terms independently</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <a href="https://www.ordnancesurvey.co.uk/licensing">OS licensing</a>, using, publishing and sharing data are separate questions. Ask about the actual deliverable: a map inside a client report, a downloadable address list and a public lookup page may need different permissions.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="6. Licensing, storage and dependable integrations (table 11)"><table>
+<thead>
+<tr>
+<th>Integration check</th>
+<th>Sensible implementation</th>
+<th>Failure it avoids</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Integration check">Matching</td>
+<td data-label="Sensible implementation">Save method and unresolved candidates</td>
+<td data-label="Failure it avoids">Confident answers for the wrong unit</td>
+</tr>
+<tr>
+<td data-label="Integration check">Pagination</td>
+<td data-label="Sensible implementation">Follow documented limits and count completeness</td>
+<td data-label="Failure it avoids">Quietly missing later records</td>
+</tr>
+<tr>
+<td data-label="Integration check">Errors</td>
+<td data-label="Sensible implementation">Distinguish timeout, denied access and empty results</td>
+<td data-label="Failure it avoids">"Nothing found" when the service failed</td>
+</tr>
+<tr>
+<td data-label="Integration check">Refresh</td>
+<td data-label="Sensible implementation">Record dataset vintage and retrieval time</td>
+<td data-label="Failure it avoids">Old evidence presented as current</td>
+</tr>
+<tr>
+<td data-label="Integration check">Credentials</td>
+<td data-label="Sensible implementation">Keep tokens out of public code and logs</td>
+<td data-label="Failure it avoids">Exposing access credentials</td>
+</tr>
+<tr>
+<td data-label="Integration check">Evidence</td>
+<td data-label="Sensible implementation">Save permitted source references and transformations</td>
+<td data-label="Failure it avoids">An answer nobody can reconstruct</td>
+</tr>
+</tbody>
+</table></div>
+<p>A small pilot should include a flat, a renamed property and an address near a boundary. Those cases expose matching weaknesses that a straightforward detached house will not. Review the mismatches by hand before expanding to a portfolio.</p>
+<p><strong>Tip:</strong> keep an internal licence record with each source's terms URL, retrieval date and permitted outputs. Revisit it when the supplier changes the service or you change how the data is used.</p>
+<h2 id="which-data-for-which-job">Which data for which job</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Which data for which job (table 12)"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Start with</th>
+<th>Add when relevant</th>
+<th>Human check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Job">EPC preparation</td>
+<td data-label="Start with">Confirmed address and certificate history</td>
+<td data-label="Add when relevant">Earlier recommendations</td>
+<td data-label="Human check">Current building and evidence</td>
+</tr>
+<tr>
+<td data-label="Job">Retrofit portfolio screening</td>
+<td data-label="Start with">Verified property identifiers and certificate data</td>
+<td data-label="Add when relevant">Planning constraints</td>
+<td data-label="Human check">Data age and actual measures installed</td>
+</tr>
+<tr>
+<td data-label="Job">Building survey preparation</td>
+<td data-label="Start with">Correct unit and relevant public records</td>
+<td data-label="Add when relevant">Planning and flood context</td>
+<td data-label="Human check">Original documents and inspection</td>
+</tr>
+<tr>
+<td data-label="Job">Sale-history research</td>
+<td data-label="Start with">Price Paid transactions</td>
+<td data-label="Add when relevant">Address matching</td>
+<td data-label="Human check">Flats, corrections and excluded transactions</td>
+</tr>
+<tr>
+<td data-label="Job">Property lookup application</td>
+<td data-label="Start with">Address matching and source metadata</td>
+<td data-label="Add when relevant">Only datasets answering a defined question</td>
+<td data-label="Human check">Coverage and reuse rights</td>
+</tr>
+</tbody>
+</table></div>
+<p>A short preparation sheet should include the source links and questions for inspection. Where two sources disagree, show both values with their dates instead of averaging or silently replacing one.</p>
+<h2 id="data-formats-cheat-sheet">Data formats cheat sheet</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Data formats cheat sheet (table 13)"><table>
+<thead>
+<tr>
+<th>Format or identifier</th>
+<th>What it carries</th>
+<th>Practical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Format or identifier">JSON</td>
+<td data-label="What it carries">Structured API responses</td>
+<td data-label="Practical use">Application lookups and evidence metadata</td>
+</tr>
+<tr>
+<td data-label="Format or identifier">CSV</td>
+<td data-label="What it carries">Rows and columns</td>
+<td data-label="Practical use">Bulk certificates and transactions</td>
+</tr>
+<tr>
+<td data-label="Format or identifier">GeoJSON</td>
+<td data-label="What it carries">Features and geographic geometry</td>
+<td data-label="Practical use">Spatial screening and map interchange</td>
+</tr>
+<tr>
+<td data-label="Format or identifier">GeoPackage</td>
+<td data-label="What it carries">Packaged spatial layers</td>
+<td data-label="Practical use">Local GIS work with downloaded data</td>
+</tr>
+<tr>
+<td data-label="Format or identifier">WKT</td>
+<td data-label="What it carries">Geometry expressed as text</td>
+<td data-label="Practical use">Planning API geometry parameters</td>
+</tr>
+<tr>
+<td data-label="Format or identifier">UPRN</td>
+<td data-label="What it carries">Addressable-location identifier</td>
+<td data-label="Practical use">Linking compatible records</td>
+</tr>
+<tr>
+<td data-label="Format or identifier">Transaction or certificate ID</td>
+<td data-label="What it carries">One source record</td>
+<td data-label="Practical use">Reconstructing the evidence used</td>
+</tr>
+</tbody>
+</table></div>
+<p>Treat identifiers as identifiers when importing spreadsheets. Automatic date conversion and lost leading characters can damage joins. Keep coordinate reference systems explicit, and never assume every pair of eastings and northings uses the same grid.</p>
+<h2 id="rough-cost-bands">Rough cost bands</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Rough cost bands (table 14)"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>What you are paying for</th>
+<th>Budget question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Band">Free public access</td>
+<td data-label="What you are paying for">Open endpoints and downloads</td>
+<td data-label="Budget question">Who maintains the integration?</td>
+</tr>
+<tr>
+<td data-label="Band">Free software, local running costs</td>
+<td data-label="What you are paying for">Self-hosted postcode service or database</td>
+<td data-label="Budget question">Who updates the data and monitors failures?</td>
+</tr>
+<tr>
+<td data-label="Band">Metered or contracted API</td>
+<td data-label="What you are paying for">Licensed address access</td>
+<td data-label="Budget question">What counts as a billable request?</td>
+</tr>
+<tr>
+<td data-label="Band">Commercial data agreement</td>
+<td data-label="What you are paying for">Added coverage, support or redistribution rights</td>
+<td data-label="Budget question">Which outputs and territories are included?</td>
+</tr>
+<tr>
+<td data-label="Band">Bespoke integration</td>
+<td data-label="What you are paying for">Matching, storage and report generation</td>
+<td data-label="Budget question">What is included in ongoing support?</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are purchasing models, not supplier quotations. Check current allowances and contract terms before budgeting. Compare cost per completed, checked property lookup, including failed searches and manual review, rather than cost per successful HTTP request alone.</p>
+<h2 id="choosing-checklist">Choosing checklist</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Choosing checklist (table 15)"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Question">Which country and property types are covered?</td>
+<td data-label="Why it matters">National branding can hide narrower data</td>
+</tr>
+<tr>
+<td data-label="Question">Is matching at postcode, building or unit level?</td>
+<td data-label="Why it matters">Flats need an explicit match</td>
+</tr>
+<tr>
+<td data-label="Question">Are the relevant dates returned?</td>
+<td data-label="Why it matters">Retrieval time does not establish freshness</td>
+</tr>
+<tr>
+<td data-label="Question">Can I retain and share the required fields?</td>
+<td data-label="Why it matters">Address rights may differ from other fields</td>
+</tr>
+<tr>
+<td data-label="Question">How are corrections and replacements handled?</td>
+<td data-label="Why it matters">Histories change after first publication</td>
+</tr>
+<tr>
+<td data-label="Question">Can I distinguish missing coverage from no result?</td>
+<td data-label="Why it matters">Both need different report wording</td>
+</tr>
+<tr>
+<td data-label="Question">What happens during downtime or throttling?</td>
+<td data-label="Why it matters">Jobs still need completing</td>
+</tr>
+<tr>
+<td data-label="Question">Can another person reproduce the lookup?</td>
+<td data-label="Why it matters">Evidence should survive a staff change</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="faq">FAQ</h2>
+<p><strong>Is there a free UK property data API?</strong>
+There are free services for specific tasks, including postcode lookup, planning datasets and flood information. They do not combine into a complete, unrestricted record for every UK property.</p>
+<p><strong>Can I get a property's UPRN for free?</strong>
+OS Open UPRN provides identifiers and coordinates for Great Britain. It does not provide postal address text, so finding the right identifier from a typed address may require a separate lookup.</p>
+<p><strong>Is EPC data free for commercial use?</strong>
+Non-address fields are under OGL v3. Address and postcode fields have separate permitted-purpose restrictions. Check those conditions against the intended product, including any sharing.</p>
+<p><strong>Does Land Registry Price Paid Data cover Scotland?</strong>
+No. This dataset covers England and Wales. Do not treat a Scottish property's absence as evidence that it has never sold.</p>
+<p><strong>Can a planning API confirm there are no restrictions?</strong>
+An empty result from an incomplete dataset cannot do that. Check the relevant authority and source records, especially where the site lies near a mapped boundary.</p>
+<p><strong>Can these APIs replace a site inspection?</strong>
+No. They help prepare the job and identify questions. They cannot establish the current concealed construction, condition or changes made since a record was created.</p>
+<h2 id="related-guides">Related guides</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Related guides (table 16)"><table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>Useful if you are...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/mcp-servers-for-surveyors/">MCP servers for surveyors</a></td>
+<td data-label="Useful if you are...">Giving an AI assistant controlled access to property information</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/free-gis-software/">Free GIS software</a></td>
+<td data-label="Useful if you are...">Checking spatial datasets and property locations</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/epc-sap-software/">EPC and SAP software</a></td>
+<td data-label="Useful if you are...">Choosing assessment software rather than a source-data API</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/floor-plan-software/">Floor plan software</a></td>
+<td data-label="Useful if you are...">Recording the layout and measurements found on site</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="over-to-you">Over to you</h2>
+<ol>
+<li>Which property data source saves you the most preparation time?</li>
+<li>Where have you found an important coverage or address-matching gap?</li>
+<li>What evidence do you keep so another surveyor can repeat a lookup?</li>
+</ol>
+<p>I'll fold the best answers back into the post and credit you.</p>
+<p><em>Last checked: December 2026. Vendor-neutral: no software maker has paid to be included. Product names are trademarks of their owners.</em></p>
+
+<aside class="talk"><h2 id="comments">Comments and corrections</h2><p>This guide is also a GitHub discussion, so anyone can add their experience or put me right. <a class="button" href="https://github.com/Dominic-Bowkett/surveying-tech/discussions/6">Join the discussion on GitHub</a></p></aside>
+</article>
+</main>
+<footer class="site">
+  <p>Surveying Tech is written by <a href="https://www.dombowkett.com/">Dominic Bowkett</a>, a UK building surveyor and domestic energy assessor (RPSA). Vendor-neutral: no software maker pays to be included. As an Amazon Associate I earn from qualifying purchases; affiliate links are marked where they appear. Text shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names are trademarks of their owners.</p>
+  <p><a href="https://github.com/Dominic-Bowkett/surveying-tech">Source and discussions on GitHub</a></p>
+</footer>
+</body>
+</html>

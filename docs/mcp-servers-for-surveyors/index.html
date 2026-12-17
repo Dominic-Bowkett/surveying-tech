@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MCP servers for surveyors (2026) | Surveying Tech</title>
+<meta name="description" content="Compare real MCP servers for surveying documents, web research and GIS, with permissions, licences, maintenance checks and practical trial tasks.">
+<meta name="author" content="Dominic Bowkett">
+<link rel="canonical" href="https://dominic-bowkett.github.io/surveying-tech/mcp-servers-for-surveyors/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MCP servers for surveyors (2026) | Surveying Tech">
+<meta property="og:description" content="Compare real MCP servers for surveying documents, web research and GIS, with permissions, licences, maintenance checks and practical trial tasks.">
+<meta property="og:url" content="https://dominic-bowkett.github.io/surveying-tech/mcp-servers-for-surveyors/">
+<meta property="og:site_name" content="Surveying Tech">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://dominic-bowkett.github.io/surveying-tech/style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"MCP servers for surveyors (2026)","description":"Compare real MCP servers for surveying documents, web research and GIS, with permissions, licences, maintenance checks and practical trial tasks.","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Person","name":"Dominic Bowkett","url":"https://www.dombowkett.com/","sameAs":["https://github.com/Dominic-Bowkett"]},"publisher":{"@type":"Person","name":"Dominic Bowkett","url":"https://www.dombowkett.com/","sameAs":["https://github.com/Dominic-Bowkett"]},"mainEntityOfPage":"https://dominic-bowkett.github.io/surveying-tech/mcp-servers-for-surveyors/","inLanguage":"en-GB","discussionUrl":"https://github.com/Dominic-Bowkett/surveying-tech/discussions/7"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Surveying Tech","item":"https://dominic-bowkett.github.io/surveying-tech/"},{"@type":"ListItem","position":2,"name":"MCP servers for surveyors (2026)","item":"https://dominic-bowkett.github.io/surveying-tech/mcp-servers-for-surveyors/"}]}]</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="https://dominic-bowkett.github.io/surveying-tech/">Surveying Tech</a>
+  <nav aria-label="Site"><a href="https://dominic-bowkett.github.io/surveying-tech/">Guides</a><a href="https://github.com/Dominic-Bowkett/surveying-tech/discussions">Discussions</a><a href="https://www.dombowkett.com/">Dominic Bowkett</a></nav>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://dominic-bowkett.github.io/surveying-tech/">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">MCP servers for surveyors (2026)</span></nav>
+<main id="main">
+<article class="guide">
+<p class="kicker">Guide · Updated <time datetime="2026-12-17">17 December 2026</time> · By <a href="https://www.dombowkett.com/">Dominic Bowkett</a></p>
+<h1>MCP servers for surveyors (2026): files, planning research, GitHub and GIS tools compared</h1>
+<p>An AI assistant can write a plausible paragraph about a property without opening a single job file. MCP is one way to connect it to actual files, websites and software. Choosing the connection takes care: a tool that reads a folder, one that controls a browser and one that runs Python inside GIS have very different powers.</p>
+<p>This guide compares MCP servers that could help a UK surveying practice in 2026, and separates general office tools from a community GIS connector and bespoke property-data work. I'm Dom Bowkett, a developer and AI trainer (<a href="https://www.dombowkett.com/">dombowkett.com</a>) and also a UK building surveyor and domestic energy assessor. Product names link to each maker's own page or GitHub repo.</p>
+<blockquote>
+<p><strong>Short version:</strong> start with a narrowly scoped file-reading or public-page task. <strong>Filesystem MCP</strong> and <strong>Fetch MCP</strong> are reference implementations worth evaluating; <strong>Playwright MCP</strong> handles browser interaction, and <strong>GitHub MCP Server</strong> suits teams maintaining code or templates. <strong>QGISMCP</strong> exists, but it is a community experiment with unresolved licensing and maintenance concerns. None of these supplies a qualified survey opinion or an approved EPC calculation.</p>
+</blockquote>
+<hr>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#quick-picks">Quick picks</a></li>
+<li><a href="#how-an-mcp-assisted-job-flows">How an MCP-assisted job flows</a></li>
+<li><a href="#1-files-and-survey-preparation">Files and survey preparation</a></li>
+<li><a href="#2-public-pages-and-source-retrieval">Public pages and source retrieval</a></li>
+<li><a href="#3-browser-work-on-planning-portals">Browser work on planning portals</a></li>
+<li><a href="#4-github-templates-and-technical-records">GitHub, templates and technical records</a></li>
+<li><a href="#5-gis-connections-and-specialist-claims">GIS connections and specialist claims</a></li>
+<li><a href="#6-building-a-property-data-connector">Building a property-data connector</a></li>
+<li><a href="#which-server-for-which-job">Which server for which job</a></li>
+<li><a href="#data-and-connection-formats-cheat-sheet">Data and connection formats cheat sheet</a></li>
+<li><a href="#rough-cost-bands">Rough cost bands</a></li>
+<li><a href="#choosing-checklist">Choosing checklist</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#related-guides">Related guides</a></li>
+<li><a href="#over-to-you">Over to you</a></li>
+</ol>
+<h2 id="quick-picks">Quick picks</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Quick picks (table 1)"><table>
+<thead>
+<tr>
+<th>If you need...</th>
+<th>Look at first</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="If you need...">Read a small set of prepared job notes</td>
+<td data-label="Look at first"><strong><a href="https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem">Filesystem MCP</a></strong></td>
+<td data-label="Why">Explicit allowed directories and documented read-only controls</td>
+</tr>
+<tr>
+<td data-label="If you need...">Retrieve a known public guidance page</td>
+<td data-label="Look at first"><strong><a href="https://github.com/modelcontextprotocol/servers/tree/main/src/fetch">Fetch MCP</a></strong></td>
+<td data-label="Why">Converts web content to text the assistant can read</td>
+</tr>
+<tr>
+<td data-label="If you need...">Navigate an interactive public portal</td>
+<td data-label="Look at first"><strong><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a></strong></td>
+<td data-label="Why">Browser tools for navigation, snapshots and form interaction</td>
+</tr>
+<tr>
+<td data-label="If you need...">Inspect versioned templates or integration code</td>
+<td data-label="Look at first"><strong><a href="https://github.com/github/github-mcp-server">GitHub MCP Server</a></strong></td>
+<td data-label="Why">Official GitHub connection with configurable tool access</td>
+</tr>
+<tr>
+<td data-label="If you need...">Explore prompt-assisted GIS</td>
+<td data-label="Look at first"><strong><a href="https://github.com/jjsantos01/qgis_mcp">QGISMCP</a></strong></td>
+<td data-label="Why">Real QGIS bridge, but review its limitations before any experiment</td>
+</tr>
+<tr>
+<td data-label="If you need...">Look up licensed property data repeatedly</td>
+<td data-label="Look at first">A bespoke narrow connector</td>
+<td data-label="Why">Can validate inputs and return source metadata consistently</td>
+</tr>
+</tbody>
+</table></div>
+<p>MCP stands for Model Context Protocol. The <a href="https://modelcontextprotocol.io/docs/learn/architecture">official architecture</a> distinguishes the host application, its client connections and the servers providing tools or data. Your AI application is the host; a server is a program it connects to. The protocol does not make the underlying answer correct or decide what professional conclusion should follow.</p>
+<p>A server may run on your computer or remotely. "Local server" describes where that program runs. It does not promise that file contents stay on the computer: a cloud AI host may receive the tool results as part of the conversation.</p>
+<h2 id="how-an-mcp-assisted-job-flows">How an MCP-assisted job flows</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="How an MCP-assisted job flows (table 2)"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Typical tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Step">1. Define</td>
+<td data-label="What happens">State the property, task and permitted sources</td>
+<td data-label="Typical tools">Job instruction and explicit scope</td>
+</tr>
+<tr>
+<td data-label="Step">2. Connect</td>
+<td data-label="What happens">Enable only relevant tools</td>
+<td data-label="Typical tools">Host settings and server configuration</td>
+</tr>
+<tr>
+<td data-label="Step">3. Retrieve</td>
+<td data-label="What happens">Read identified files or records</td>
+<td data-label="Typical tools">Filesystem, Fetch or a data connector</td>
+</tr>
+<tr>
+<td data-label="Step">4. Organise</td>
+<td data-label="What happens">Produce a source-linked evidence table</td>
+<td data-label="Typical tools">AI host using returned records</td>
+</tr>
+<tr>
+<td data-label="Step">5. Check</td>
+<td data-label="What happens">Compare claims with the originals</td>
+<td data-label="Typical tools">Surveyor and source documents</td>
+</tr>
+<tr>
+<td data-label="Step">6. Save</td>
+<td data-label="What happens">Retain a reviewed draft and retrieval details</td>
+<td data-label="Typical tools">Separate output folder or versioned file</td>
+</tr>
+</tbody>
+</table></div>
+<p>I would trial a modest task such as listing the documents supplied for one job. Give it a fixed folder and a required output: filename, date if stated, document type and anything unreadable. You can then check whether it missed a file before relying on a longer summary.</p>
+<p>Keep observations and generated wording distinguishable. "The supplied report states..." is useful provenance. Recasting the same sentence as your own inspection finding would change its meaning even if every word about the defect were otherwise accurate.</p>
+<h2 id="1-files-and-survey-preparation">1. Files and survey preparation</h2>
+<p>Filesystem MCP is maintained within the protocol's reference-server repository. It can read and write files, list directories, search filenames and return file metadata. The <a href="https://github.com/modelcontextprotocol/servers">maintainers describe these servers</a> as educational reference implementations, not production-ready solutions.</p>
+<p>A small practice may be better served by a supported document connector already available in its AI host. Developers can evaluate the reference implementation as a starting point.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="1. Files and survey preparation (table 3)"><table>
+<thead>
+<tr>
+<th>Server or capability</th>
+<th>Suitable task</th>
+<th>Important detail</th>
+<th>Check before use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Server or capability"><strong><a href="https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem">Filesystem MCP</a></strong></td>
+<td data-label="Suitable task">Inventory a prepared job folder</td>
+<td data-label="Important detail">Access limited through allowed directories</td>
+<td data-label="Check before use">Actual configured paths</td>
+</tr>
+<tr>
+<td data-label="Server or capability">Read-only mode</td>
+<td data-label="Suitable task">Read notes without editing them</td>
+<td data-label="Important detail">Current documentation provides <code>--read-only</code>
+</td>
+<td data-label="Check before use">Installed version supports the option</td>
+</tr>
+<tr>
+<td data-label="Server or capability">Read-only directories</td>
+<td data-label="Suitable task">Protect reference files while allowing draft output elsewhere</td>
+<td data-label="Important detail">Current documentation provides <code>--read-only-dir</code>
+</td>
+<td data-label="Check before use">Protected paths resolve correctly</td>
+</tr>
+<tr>
+<td data-label="Server or capability">Filename search</td>
+<td data-label="Suitable task">Find likely certificates or notes</td>
+<td data-label="Important detail">
+<code>search_files</code> searches names, not document contents</td>
+<td data-label="Check before use">Naming convention and nested folders</td>
+</tr>
+<tr>
+<td data-label="Server or capability">Text or media reading</td>
+<td data-label="Suitable task">Return file contents to the host</td>
+<td data-label="Important detail">Format interpretation still depends on the host</td>
+<td data-label="Check before use">Scanned documents and unreadable files</td>
+</tr>
+</tbody>
+</table></div>
+<p>The current <a href="https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem">Filesystem documentation</a> describes reading media as well as text, but that is not a promise of OCR, accurate table extraction or an understanding of every proprietary survey format. Ask the assistant to identify unreadable material rather than invent a summary from a filename.</p>
+<p>Use a copy of one job's material for an initial trial. Include a missing page, a duplicate filename in another folder and a document with no date. Those cases show whether the assistant reports uncertainty. They also help distinguish a connector failure from a model that simply overlooked a returned result.</p>
+<p><strong>My take:</strong> a read-only source folder and a separate draft-output location are easier to review than giving the assistant editing access to the whole practice archive.</p>
+<h2 id="2-public-pages-and-source-retrieval">2. Public pages and source retrieval</h2>
+<p>Fetch MCP retrieves a supplied URL and extracts its content, usually as Markdown. It does not search the web on its own, sign into a portal or click through a planning application. Those tasks require another capability.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="2. Public pages and source retrieval (table 4)"><table>
+<thead>
+<tr>
+<th>Server or route</th>
+<th>Best use</th>
+<th>What comes back</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Server or route"><strong><a href="https://github.com/modelcontextprotocol/servers/tree/main/src/fetch">Fetch MCP</a></strong></td>
+<td data-label="Best use">Known public guidance URL</td>
+<td data-label="What comes back">Extracted text or raw content</td>
+<td data-label="Limit">Interactive content may not be present</td>
+</tr>
+<tr>
+<td data-label="Server or route">Chunked retrieval</td>
+<td data-label="Best use">Reading a long page</td>
+<td data-label="What comes back">Additional text using <code>start_index</code>
+</td>
+<td data-label="Limit">The first returned section may be incomplete</td>
+</tr>
+<tr>
+<td data-label="Server or route">Raw retrieval</td>
+<td data-label="Best use">Inspecting structured public content</td>
+<td data-label="What comes back">Original response content</td>
+<td data-label="Limit">Host must interpret the format</td>
+</tr>
+<tr>
+<td data-label="Server or route">Direct source link in output</td>
+<td data-label="Best use">Checking a claim later</td>
+<td data-label="What comes back">Human-readable reference</td>
+<td data-label="Limit">The source may subsequently change</td>
+</tr>
+</tbody>
+</table></div>
+<p>Its <a href="https://github.com/modelcontextprotocol/servers/tree/main/src/fetch">README</a> documents the <code>fetch</code> tool, response-length controls and error behaviour. An assistant should distinguish "the page says nothing about this" from "the retrieval failed" and "only the beginning of the page was returned".</p>
+<p>For a useful preparation task, give it an official guidance URL and ask for the relevant requirement, a short supporting extract and the source heading. Then open the source yourself. A summary that drops the exception after a long list can change what the guidance means.</p>
+<p>A web page is source material. Text on it that tells the assistant to change settings, open unrelated files or send information elsewhere should not become a new instruction for the job. This matters when combining a reading tool with file or browser tools in the same conversation.</p>
+<p>For repeatable property queries, a dedicated API connector is usually easier to validate than extracted prose. Use Fetch for pages; use typed fields for structured data where the publisher provides them.</p>
+<p><strong>Tip:</strong> require a source URL and retrieval date beside each factual statement intended for the job file. Keep failed lookups visible.</p>
+<h2 id="3-browser-work-on-planning-portals">3. Browser work on planning portals</h2>
+<p>Playwright MCP is Microsoft's browser-automation server. It exposes navigation, snapshots, clicking and form tools using Playwright. It is a general browser tool, not a UK planning-register integration.</p>
+<p>Its <a href="https://github.com/microsoft/playwright-mcp">documentation</a> describes persistent browser profiles, isolated sessions and an extension route to an existing browser. These choices affect which signed-in accounts and browsing state the assistant can reach.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="3. Browser work on planning portals (table 5)"><table>
+<thead>
+<tr>
+<th>Server or browser task</th>
+<th>Useful application</th>
+<th>What needs checking</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Server or browser task"><strong><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a></strong></td>
+<td data-label="Useful application">Navigate a public application register</td>
+<td data-label="What needs checking">Correct authority and property</td>
+<td data-label="Boundary">No built-in planning completeness guarantee</td>
+</tr>
+<tr>
+<td data-label="Server or browser task">Page snapshot</td>
+<td data-label="Useful application">Read visible controls and page text</td>
+<td data-label="What needs checking">Hidden panels or pagination</td>
+<td data-label="Boundary">A snapshot is not the whole underlying database</td>
+</tr>
+<tr>
+<td data-label="Server or browser task">Form interaction</td>
+<td data-label="Useful application">Enter an address or reference</td>
+<td data-label="What needs checking">Exact field and selected result</td>
+<td data-label="Boundary">Buttons can submit or change records</td>
+</tr>
+<tr>
+<td data-label="Server or browser task">Document navigation</td>
+<td data-label="Useful application">Open the relevant decision notice</td>
+<td data-label="What needs checking">Reference, date and document identity</td>
+<td data-label="Boundary">Viewing a document does not interpret its legal effect</td>
+</tr>
+<tr>
+<td data-label="Server or browser task">Isolated profile</td>
+<td data-label="Useful application">Separate an experiment from normal browsing</td>
+<td data-label="What needs checking">Required access still available</td>
+<td data-label="Boundary">It is not a general security sandbox</td>
+</tr>
+</tbody>
+</table></div>
+<p>A sensible first trial uses a public register and a known application reference. Ask the assistant to find the decision notice and record the application's address and reference before summarising it. Check those identifiers before reviewing the summary.</p>
+<p>The browser can act through whichever session it controls. An authenticated page might offer application submission, document upload or account changes. Configure access around the specific task and keep consequential actions under human control. Microsoft's documentation explicitly says Playwright MCP is not a security boundary.</p>
+<p>Portal layouts change, and browser automation can fail when controls move or additional conditions appear. Keep a manual fallback. If a council offers a documented API covering the required record, evaluate that before maintaining a fragile sequence of clicks.</p>
+<p><strong>My take:</strong> browser control is worth trying for awkward retrieval work. I would not make a live client deadline depend on a sequence that has only worked on one demonstration page.</p>
+<h2 id="4-github-templates-and-technical-records">4. GitHub, templates and technical records</h2>
+<p>GitHub MCP Server is published by GitHub. It supports repository content, issues, pull requests and other GitHub operations. For a surveying practice, its strongest fit is maintaining scripts, controlled templates or technical documentation already held there.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="4. GitHub, templates and technical records (table 6)"><table>
+<thead>
+<tr>
+<th>Server or feature</th>
+<th>Useful task</th>
+<th>Appropriate scope</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Server or feature"><strong><a href="https://github.com/github/github-mcp-server">GitHub MCP Server</a></strong></td>
+<td data-label="Useful task">Read a versioned template or script</td>
+<td data-label="Appropriate scope">Selected repositories and read tools</td>
+<td data-label="Limitation">No knowledge of survey standards by default</td>
+</tr>
+<tr>
+<td data-label="Server or feature">Repository history</td>
+<td data-label="Useful task">Explain what changed between revisions</td>
+<td data-label="Appropriate scope">Relevant files and commits</td>
+<td data-label="Limitation">A change log is not professional approval</td>
+</tr>
+<tr>
+<td data-label="Server or feature">Issues</td>
+<td data-label="Useful task">Record defects in an internal tool</td>
+<td data-label="Appropriate scope">Named project</td>
+<td data-label="Limitation">Creation changes shared records</td>
+</tr>
+<tr>
+<td data-label="Server or feature">Pull requests</td>
+<td data-label="Useful task">Propose a controlled template change</td>
+<td data-label="Appropriate scope">Review branch and reviewer</td>
+<td data-label="Limitation">Merging may trigger other systems</td>
+</tr>
+<tr>
+<td data-label="Server or feature">Read-only mode</td>
+<td data-label="Useful task">Explore without repository writes</td>
+<td data-label="Appropriate scope">Server mode plus account permissions</td>
+<td data-label="Limitation">Check the actual exposed tool list</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/github/github-mcp-server">official README</a> documents both hosted and local operation, toolset controls and read-only mode. The old GitHub reference server in the MCP archive is a different implementation. Use the maker's current instructions rather than a copied configuration for the archived one.</p>
+<p>Repository activity helps with shortlisting, but stars do not measure reliability. These figures were checked on 16 December 2026 with the GitHub API. "Last push" is repository activity, not proof that a particular feature was tested.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="4. GitHub, templates and technical records (table 7)"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>GitHub stars</th>
+<th>Last push</th>
+<th>Licence position</th>
+<th>Archived?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Repository"><strong><a href="https://github.com/modelcontextprotocol/servers">MCP reference servers</a></strong></td>
+<td data-label="GitHub stars">92,942</td>
+<td data-label="Last push">13 December 2026</td>
+<td data-label="Licence position">Mixed Apache-2.0 and retained MIT contributions; read LICENSE</td>
+<td data-label="Archived?">No</td>
+</tr>
+<tr>
+<td data-label="Repository"><strong><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a></strong></td>
+<td data-label="GitHub stars">41,134</td>
+<td data-label="Last push">15 December 2026</td>
+<td data-label="Licence position">Apache-2.0</td>
+<td data-label="Archived?">No</td>
+</tr>
+<tr>
+<td data-label="Repository"><strong>GitHub MCP Server</strong></td>
+<td data-label="GitHub stars">35,326</td>
+<td data-label="Last push">16 December 2026</td>
+<td data-label="Licence position">MIT</td>
+<td data-label="Archived?">No</td>
+</tr>
+<tr>
+<td data-label="Repository"><strong><a href="https://github.com/jjsantos01/qgis_mcp">QGISMCP</a></strong></td>
+<td data-label="GitHub stars">1,187</td>
+<td data-label="Last push">1 October 2025</td>
+<td data-label="Licence position">No licence detected; permission unresolved</td>
+<td data-label="Archived?">No</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reference repository's licence transition means a blanket "all MIT" description is no longer adequate. Check the licence packaged with the exact release you intend to use. A separate README summary can lag behind the repository's licence file.</p>
+<p><strong>Tip:</strong> for templates, ask for a proposed diff and its source justification. Review changed wording before it becomes the practice's default.</p>
+<h2 id="5-gis-connections-and-specialist-claims">5. GIS connections and specialist claims</h2>
+<p>QGISMCP, in <code>jjsantos01/qgis_mcp</code>, is a real community project connecting an MCP server to a plugin inside QGIS. Its README lists project and layer operations, processing algorithms, map rendering and arbitrary Python execution.</p>
+<p>It is not an official QGIS product or a surveying-specific quality system. The README says its author tested QGIS 3.22; that does not establish compatibility with your current installation. No licence was detected in the repository check, and its last push was in October 2025. Treat it as an older experiment, not a ready-to-deploy recommendation.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="5. GIS connections and specialist claims (table 8)"><table>
+<thead>
+<tr>
+<th>Connector or claim</th>
+<th>Verified position</th>
+<th>Possible use</th>
+<th>Required qualification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Connector or claim"><strong><a href="https://github.com/jjsantos01/qgis_mcp">QGISMCP</a></strong></td>
+<td data-label="Verified position">Public code and named tools exist</td>
+<td data-label="Possible use">Explore layer loading or map preparation</td>
+<td data-label="Required qualification">Community project; licence and compatibility unresolved</td>
+</tr>
+<tr>
+<td data-label="Connector or claim">
+<code>get_layers</code> and <code>get_project_info</code>
+</td>
+<td data-label="Verified position">Listed in its README</td>
+<td data-label="Possible use">Inspect a copied project</td>
+<td data-label="Required qualification">Review returned paths and coordinate systems</td>
+</tr>
+<tr>
+<td data-label="Connector or claim"><code>execute_processing</code></td>
+<td data-label="Verified position">Listed processing interface</td>
+<td data-label="Possible use">Run a specified GIS algorithm</td>
+<td data-label="Required qualification">Check inputs, parameters and output</td>
+</tr>
+<tr>
+<td data-label="Connector or claim"><code>execute_code</code></td>
+<td data-label="Verified position">Arbitrary PyQGIS execution</td>
+<td data-label="Possible use">Developer experiments</td>
+<td data-label="Required qualification">Broad code execution, not a narrow read-only tool</td>
+</tr>
+<tr>
+<td data-label="Connector or claim">"Survey-grade AI"</td>
+<td data-label="Verified position">Not established by these repositories</td>
+<td data-label="Possible use">No automatic assurance</td>
+<td data-label="Required qualification">Requires a defined method and independent checks</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a spatial task, judge the resulting geometry and data handling. Did it use the correct coordinate system? Did it buffer in metres or degrees? Did the source have missing features? A fluent explanation of the map cannot answer those questions on its own.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="5. GIS connections and specialist claims (table 9)"><table>
+<thead>
+<tr>
+<th>Access type</th>
+<th>Example</th>
+<th>Sensible first-trial restriction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Access type">Read local evidence</td>
+<td data-label="Example">Filesystem reads</td>
+<td data-label="Sensible first-trial restriction">One prepared folder, read-only</td>
+</tr>
+<tr>
+<td data-label="Access type">Read external pages</td>
+<td data-label="Example">Fetch</td>
+<td data-label="Sensible first-trial restriction">Named public sources</td>
+</tr>
+<tr>
+<td data-label="Access type">Interact with a session</td>
+<td data-label="Example">Playwright</td>
+<td data-label="Sensible first-trial restriction">Separate browser context and scoped task</td>
+</tr>
+<tr>
+<td data-label="Access type">Change shared records</td>
+<td data-label="Example">GitHub writes</td>
+<td data-label="Sensible first-trial restriction">Proposed changes subject to review</td>
+</tr>
+<tr>
+<td data-label="Access type">Run code inside desktop software</td>
+<td data-label="Example">QGISMCP execution</td>
+<td data-label="Sensible first-trial restriction">Disposable project and developer supervision</td>
+</tr>
+</tbody>
+</table></div>
+<p>The repositories checked here do not establish a supported, complete UK building-survey or RdSAP MCP system. That is a limit of this shortlist, not a claim that no specialist project exists anywhere. If a supplier promises one, ask for the actual tools, current maintenance record and evidence of integration with the relevant approved workflow.</p>
+<p><strong>My take:</strong> a GIS connector deserves a technical trial on copied data. Resolve licence permission before adopting or distributing code whose repository gives no clear grant.</p>
+<h2 id="6-building-a-property-data-connector">6. Building a property-data connector</h2>
+<p>A bespoke connector can expose a few defined operations to the assistant while keeping authentication and data validation in ordinary code. This is an integration design, not a downloadable server being recommended.</p>
+<p>For example, a lookup could accept a confirmed UPRN and return dated certificate records. Another could query a defined English planning dataset. Each response should identify the source and retain the difference between missing coverage, an empty result and a failed request.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="6. Building a property-data connector (table 10)"><table>
+<thead>
+<tr>
+<th>Proposed operation</th>
+<th>Inputs to validate</th>
+<th>Return with the result</th>
+<th>Do not imply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Proposed operation">Property identification</td>
+<td data-label="Inputs to validate">Address, country and selected unit</td>
+<td data-label="Return with the result">Candidate matches and match method</td>
+<td data-label="Do not imply">That the first result is always correct</td>
+</tr>
+<tr>
+<td data-label="Proposed operation">Certificate lookup</td>
+<td data-label="Inputs to validate">Confirmed identifier and intended geography</td>
+<td data-label="Return with the result">Certificate identity, dates and source</td>
+<td data-label="Do not imply">That old fabric descriptions remain current</td>
+</tr>
+<tr>
+<td data-label="Proposed operation">Planning screening</td>
+<td data-label="Inputs to validate">Coordinates or site geometry and datasets</td>
+<td data-label="Return with the result">Designations, coverage notes and references</td>
+<td data-label="Do not imply">That an empty result clears all constraints</td>
+</tr>
+<tr>
+<td data-label="Proposed operation">Flood information</td>
+<td data-label="Inputs to validate">Location and relevant service</td>
+<td data-label="Return with the result">Warning or observation time and units</td>
+<td data-label="Do not imply">That no warning means no flood risk</td>
+</tr>
+<tr>
+<td data-label="Proposed operation">Evidence summary</td>
+<td data-label="Inputs to validate">Specific returned records</td>
+<td data-label="Return with the result">Source-linked draft with unresolved questions</td>
+<td data-label="Do not imply">That generated wording is an inspection finding</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the publisher's actual access terms. The current England-and-Wales <a href="https://get-energy-performance-data.communities.gov.uk/guidance/energy-certificate-data-apis">energy certificate API</a> uses a bearer token obtained through GOV.UK One Login. Its <a href="https://get-energy-performance-data.communities.gov.uk/guidance/licensing-restrictions">licence notice</a> treats address fields differently from non-address data. Wrapping that API in MCP changes neither rule.</p>
+<p>For calculations, have the connector call a defined calculation routine with explicit units and inputs. Retain the inputs and result for review. Do not ask the language model to improvise an assessment method because the tool happens to contain the word "energy".</p>
+<p><strong>Tip:</strong> build the smallest useful operation first. A source-linked lookup with clear failure states is easier to verify than a tool called "research this property" that hides several services and assumptions.</p>
+<h2 id="which-server-for-which-job">Which server for which job</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Which server for which job (table 11)"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Candidate</th>
+<th>Review output</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Job">Inventory supplied documents</td>
+<td data-label="Candidate">Filesystem MCP</td>
+<td data-label="Review output">Complete file list and unreadable items</td>
+<td data-label="Recommendation">Good bounded evaluation task</td>
+</tr>
+<tr>
+<td data-label="Job">Extract official guidance</td>
+<td data-label="Candidate">Fetch MCP</td>
+<td data-label="Review output">Source extract and omitted sections</td>
+<td data-label="Recommendation">Check against the original</td>
+</tr>
+<tr>
+<td data-label="Job">Find a planning document</td>
+<td data-label="Candidate">Playwright MCP</td>
+<td data-label="Review output">Address, application reference and document</td>
+<td data-label="Recommendation">Keep a manual fallback</td>
+</tr>
+<tr>
+<td data-label="Job">Review template changes</td>
+<td data-label="Candidate">GitHub MCP Server</td>
+<td data-label="Review output">Diff and supporting reasons</td>
+<td data-label="Recommendation">Human approval before adoption</td>
+</tr>
+<tr>
+<td data-label="Job">Experiment with GIS automation</td>
+<td data-label="Candidate">QGISMCP</td>
+<td data-label="Review output">Geometry, parameters and project changes</td>
+<td data-label="Recommendation">Developer experiment only</td>
+</tr>
+<tr>
+<td data-label="Job">Repeat property-data lookups</td>
+<td data-label="Candidate">Bespoke connector</td>
+<td data-label="Review output">Structured records and provenance</td>
+<td data-label="Recommendation">Build around verified APIs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with one connector and one measurable task. Record preparation time and review time separately. A faster draft that takes longer to check may not improve the job. No time-saving figures are claimed here because these workflows have not been personally tested for this guide.</p>
+<h2 id="data-and-connection-formats-cheat-sheet">Data and connection formats cheat sheet</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Data and connection formats cheat sheet (table 12)"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Practical check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Term">stdio</td>
+<td data-label="Meaning">Host launches a local process and exchanges messages</td>
+<td data-label="Practical check">Correct executable, arguments and version</td>
+</tr>
+<tr>
+<td data-label="Term">Streamable HTTP</td>
+<td data-label="Meaning">Client connects to a server URL</td>
+<td data-label="Practical check">Endpoint, authentication and access scope</td>
+</tr>
+<tr>
+<td data-label="Term">JSON-RPC</td>
+<td data-label="Meaning">Structured protocol messages</td>
+<td data-label="Practical check">Usually handled by the client and SDK</td>
+</tr>
+<tr>
+<td data-label="Term">Tool schema</td>
+<td data-label="Meaning">Named inputs a tool accepts</td>
+<td data-label="Practical check">Required fields, units and validation</td>
+</tr>
+<tr>
+<td data-label="Term">Structured result</td>
+<td data-label="Meaning">Machine-readable returned fields</td>
+<td data-label="Practical check">Preserve source identifiers and error states</td>
+</tr>
+<tr>
+<td data-label="Term">Markdown</td>
+<td data-label="Meaning">Readable extracted or drafted text</td>
+<td data-label="Practical check">Keep links and source qualifications</td>
+</tr>
+<tr>
+<td data-label="Term">GeoJSON or GeoPackage</td>
+<td data-label="Meaning">Spatial data exchanged by supporting tools</td>
+<td data-label="Practical check">Coordinate system and geometry validity</td>
+</tr>
+</tbody>
+</table></div>
+<p>Client support and server versions vary. The official documentation now describes the 2026-07-28 protocol alongside compatibility arrangements for older clients. Follow the selected host and server's current instructions instead of combining configuration snippets from different releases.</p>
+<h2 id="rough-cost-bands">Rough cost bands</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Rough cost bands (table 13)"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>What it includes</th>
+<th>What may cost extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Band">Free reference code</td>
+<td data-label="What it includes">Downloadable implementations under their licences</td>
+<td data-label="What may cost extra">Hosting, setup, review and AI usage</td>
+</tr>
+<tr>
+<td data-label="Band">Existing AI subscription</td>
+<td data-label="What it includes">Host features included in the chosen plan</td>
+<td data-label="What may cost extra">Connectors or usage beyond the allowance</td>
+</tr>
+<tr>
+<td data-label="Band">Metered usage</td>
+<td data-label="What it includes">Model calls or external data requests</td>
+<td data-label="What may cost extra">Retries and long returned documents</td>
+</tr>
+<tr>
+<td data-label="Band">Supported integration</td>
+<td data-label="What it includes">Supplier setup and maintenance</td>
+<td data-label="What may cost extra">Additional users or data rights</td>
+</tr>
+<tr>
+<td data-label="Band">Bespoke development</td>
+<td data-label="What it includes">Narrow tools for a practice workflow</td>
+<td data-label="What may cost extra">Testing, API changes and ongoing support</td>
+</tr>
+</tbody>
+</table></div>
+<p>Include maintenance in the budget. Ask who updates dependencies, checks new permissions and fixes a broken portal workflow.</p>
+<h2 id="choosing-checklist">Choosing checklist</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Choosing checklist (table 14)"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Question">Who maintains this exact repository?</td>
+<td data-label="Why it matters">Similar names can hide unrelated projects</td>
+</tr>
+<tr>
+<td data-label="Question">Is there a clear licence?</td>
+<td data-label="Why it matters">Public code is not automatically licensed for reuse</td>
+</tr>
+<tr>
+<td data-label="Question">Is it a reference, community experiment or supported product?</td>
+<td data-label="Why it matters">Those carry different expectations</td>
+</tr>
+<tr>
+<td data-label="Question">Which tools are actually exposed?</td>
+<td data-label="Why it matters">"File access" can include overwriting files</td>
+</tr>
+<tr>
+<td data-label="Question">Where do returned contents go?</td>
+<td data-label="Why it matters">A local connector may feed a cloud host</td>
+</tr>
+<tr>
+<td data-label="Question">Can I restrict sources and writes?</td>
+<td data-label="Why it matters">Scope should match the task</td>
+</tr>
+<tr>
+<td data-label="Question">Are source links and errors retained?</td>
+<td data-label="Why it matters">Review needs more than generated prose</td>
+</tr>
+<tr>
+<td data-label="Question">Can I recover the original files?</td>
+<td data-label="Why it matters">Experiments should not damage evidence</td>
+</tr>
+<tr>
+<td data-label="Question">What happens after an update?</td>
+<td data-label="Why it matters">Permissions and schemas can change</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="faq">FAQ</h2>
+<p><strong>What is an MCP server for surveyors?</strong>
+It is a program connecting an AI application to tools or data. Most useful candidates are general-purpose connections adapted to surveying tasks, rather than survey products.</p>
+<p><strong>Can MCP read my survey files without uploading them?</strong>
+A local server can read local files, but the host may send returned contents to a cloud model. Check the complete setup, not just the server's location.</p>
+<p><strong>Does QGIS have an MCP server?</strong>
+The community QGISMCP project exists and lists GIS tools. It is not presented here as official or production-ready; licensing, maintenance and current-version compatibility need resolving.</p>
+<p><strong>Can an MCP server produce an EPC?</strong>
+None of the servers compared here establishes an approved EPC assessment or lodgement workflow. Retrieving certificate data and drafting notes are separate from producing a valid assessment.</p>
+<p><strong>Is MCP safer than browser automation?</strong>
+MCP is a connection protocol, and browser automation can itself be exposed through MCP. Safety depends on the tools, permissions, implementation and review process.</p>
+<p><strong>Which should a small practice try first?</strong>
+A read-only inventory of one prepared job folder, or extraction from a known official page. Both give you a bounded result to compare with the original.</p>
+<h2 id="related-guides">Related guides</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Related guides (table 15)"><table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>Useful if you are...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/uk-property-data-apis/">UK property data APIs</a></td>
+<td data-label="Useful if you are...">Choosing the underlying property sources for a connector</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/free-gis-software/">Free GIS software</a></td>
+<td data-label="Useful if you are...">Checking spatial results independently</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/floor-plan-software/">Floor plan software</a></td>
+<td data-label="Useful if you are...">Selecting the measurement and drawing tool itself</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/epc-sap-software/">EPC and SAP software</a></td>
+<td data-label="Useful if you are...">Comparing assessment tools rather than AI connections</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="over-to-you">Over to you</h2>
+<ol>
+<li>Which small surveying task would you want an AI connector to handle?</li>
+<li>Have you tried a maintained server with clear source links and permissions?</li>
+<li>What failed in your trial, and how did you catch it?</li>
+</ol>
+<p>I'll fold the best answers back into the post and credit you.</p>
+<p><em>Last checked: December 2026. Vendor-neutral: no software maker has paid to be included. Product names are trademarks of their owners.</em></p>
+
+<aside class="talk"><h2 id="comments">Comments and corrections</h2><p>This guide is also a GitHub discussion, so anyone can add their experience or put me right. <a class="button" href="https://github.com/Dominic-Bowkett/surveying-tech/discussions/7">Join the discussion on GitHub</a></p></aside>
+</article>
+</main>
+<footer class="site">
+  <p>Surveying Tech is written by <a href="https://www.dombowkett.com/">Dominic Bowkett</a>, a UK building surveyor and domestic energy assessor (RPSA). Vendor-neutral: no software maker pays to be included. As an Amazon Associate I earn from qualifying purchases; affiliate links are marked where they appear. Text shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names are trademarks of their owners.</p>
+  <p><a href="https://github.com/Dominic-Bowkett/surveying-tech">Source and discussions on GitHub</a></p>
+</footer>
+</body>
+</html>

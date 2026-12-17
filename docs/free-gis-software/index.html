@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Best free GIS software for surveyors (2026) | Surveying Tech</title>
+<meta name="description" content="Compare QGIS, field apps and mapping tools, with UK data coverage, licensing, coordinate systems and practical checks for surveyors.">
+<meta name="author" content="Dominic Bowkett">
+<link rel="canonical" href="https://dominic-bowkett.github.io/surveying-tech/free-gis-software/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Best free GIS software for surveyors (2026) | Surveying Tech">
+<meta property="og:description" content="Compare QGIS, field apps and mapping tools, with UK data coverage, licensing, coordinate systems and practical checks for surveyors.">
+<meta property="og:url" content="https://dominic-bowkett.github.io/surveying-tech/free-gis-software/">
+<meta property="og:site_name" content="Surveying Tech">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://dominic-bowkett.github.io/surveying-tech/style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Best free GIS software for surveyors (2026)","description":"Compare QGIS, field apps and mapping tools, with UK data coverage, licensing, coordinate systems and practical checks for surveyors.","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Person","name":"Dominic Bowkett","url":"https://www.dombowkett.com/","sameAs":["https://github.com/Dominic-Bowkett"]},"publisher":{"@type":"Person","name":"Dominic Bowkett","url":"https://www.dombowkett.com/","sameAs":["https://github.com/Dominic-Bowkett"]},"mainEntityOfPage":"https://dominic-bowkett.github.io/surveying-tech/free-gis-software/","inLanguage":"en-GB","discussionUrl":"https://github.com/Dominic-Bowkett/surveying-tech/discussions/8"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Surveying Tech","item":"https://dominic-bowkett.github.io/surveying-tech/"},{"@type":"ListItem","position":2,"name":"Best free GIS software for surveyors (2026)","item":"https://dominic-bowkett.github.io/surveying-tech/free-gis-software/"}]}]</script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="https://dominic-bowkett.github.io/surveying-tech/">Surveying Tech</a>
+  <nav aria-label="Site"><a href="https://dominic-bowkett.github.io/surveying-tech/">Guides</a><a href="https://github.com/Dominic-Bowkett/surveying-tech/discussions">Discussions</a><a href="https://www.dombowkett.com/">Dominic Bowkett</a></nav>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://dominic-bowkett.github.io/surveying-tech/">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">Best free GIS software for surveyors (2026)</span></nav>
+<main id="main">
+<article class="guide">
+<p class="kicker">Guide · Updated <time datetime="2026-12-17">17 December 2026</time> · By <a href="https://www.dombowkett.com/">Dominic Bowkett</a></p>
+<h1>Best free GIS software for surveyors (2026): QGIS, field apps and UK mapping data</h1>
+<p>GIS software brings boundaries, flood zones, heritage records and your own observations onto a map. It can help with a conservation-area check, terrain analysis or recording site photographs. Choosing free software is only part of the job: you also need to find suitable data and understand why two layers may not line up.</p>
+<p>This guide compares <strong>QGIS</strong> and other free tools, field apps, UK data sources, coordinate systems and paid <strong>ArcGIS</strong>. I'm Dominic Bowkett, a UK building surveyor and domestic energy assessor (<a href="https://www.dombowkett.com/">dombowkett.com</a>). I've checked the published capabilities and terms; the field checks below will help you assess a shortlist on your own equipment.</p>
+<p>Product names link to each maker's own page or GitHub repo.</p>
+<blockquote>
+<p><strong>Short version:</strong> start with <strong>QGIS</strong> for desktop mapping and <strong>QField</strong> for field collection. <strong>Mergin Maps</strong> is another QGIS-based field option with paid hosting and a self-hosted community edition. Use British National Grid (EPSG:27700) for suitable Great Britain projects, not automatically for all UK data. Check each layer's coverage, date and licence before drawing conclusions about a property.</p>
+</blockquote>
+<hr>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#quick-picks">Quick picks</a></li>
+<li><a href="#how-a-gis-job-flows">How a GIS job flows</a></li>
+<li><a href="#1-free-desktop-gis">Free desktop GIS</a></li>
+<li><a href="#2-qgis-plug-ins-worth-having">QGIS plug-ins worth having</a></li>
+<li><a href="#3-field-data-collection-apps">Field data collection apps</a></li>
+<li><a href="#4-web-maps-and-gis-libraries-for-developers">Web maps and GIS libraries for developers</a></li>
+<li><a href="#5-free-uk-data-sources">Free UK data sources</a></li>
+<li><a href="#6-coordinate-systems-and-conversions">Coordinate systems and conversions</a></li>
+<li><a href="#7-free-gis-vs-arcgis">Free GIS vs ArcGIS</a></li>
+<li><a href="#which-software-for-which-job">Which software for which job</a></li>
+<li><a href="#data-formats-cheat-sheet">Data formats cheat sheet</a></li>
+<li><a href="#rough-cost-bands">Rough cost bands</a></li>
+<li><a href="#choosing-checklist">Choosing checklist</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#related-guides">Related guides</a></li>
+<li><a href="#over-to-you">Over to you</a></li>
+</ol>
+<hr>
+<h2 id="quick-picks">Quick picks</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Quick picks (table 1)"><table>
+<thead>
+<tr>
+<th>If you need...</th>
+<th>Look at first</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="If you need...">A free desktop GIS for client work</td>
+<td data-label="Look at first"><strong><a href="https://qgis.org/">QGIS</a></strong></td>
+<td data-label="Why">Vector and raster mapping, analysis and print layouts</td>
+</tr>
+<tr>
+<td data-label="If you need...">Heavy raster, terrain or hydrology analysis</td>
+<td data-label="Look at first"><strong><a href="https://grass.osgeo.org/">GRASS</a></strong></td>
+<td data-label="Why">Open-source analysis engine, also usable from inside QGIS</td>
+</tr>
+<tr>
+<td data-label="If you need...">Terrain and LiDAR-derived analysis</td>
+<td data-label="Look at first"><strong><a href="https://saga-gis.sourceforge.io/en/index.html">SAGA</a></strong></td>
+<td data-label="Why">Open-source terrain and raster analysis</td>
+</tr>
+<tr>
+<td data-label="If you need...">Field data collection on a phone or tablet</td>
+<td data-label="Look at first"><strong><a href="https://qfield.org/">QField</a></strong></td>
+<td data-label="Why">Free app that opens your QGIS project</td>
+</tr>
+<tr>
+<td data-label="If you need...">Team field data with cloud sync</td>
+<td data-label="Look at first"><strong><a href="https://merginmaps.com/">Mergin Maps</a></strong></td>
+<td data-label="Why">App plus QGIS plug-in; hosted service has its own plans</td>
+</tr>
+<tr>
+<td data-label="If you need...">A web map on your own site</td>
+<td data-label="Look at first"><strong><a href="https://leafletjs.com/">Leaflet</a></strong></td>
+<td data-label="Why">Simple, small JavaScript library</td>
+</tr>
+<tr>
+<td data-label="If you need...">A heavier web mapping app</td>
+<td data-label="Look at first"><strong><a href="https://openlayers.org/">OpenLayers</a></strong></td>
+<td data-label="Why">Full-featured JavaScript mapping library</td>
+</tr>
+<tr>
+<td data-label="If you need...">A big commercial GIS with support</td>
+<td data-label="Look at first"><strong><a href="https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview">ArcGIS</a></strong></td>
+<td data-label="Why">Esri's paid platform</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="how-a-gis-job-flows">How a GIS job flows</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="How a GIS job flows (table 2)"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Typical tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Step">1. Plan</td>
+<td data-label="What happens">Decide the question: constraints, flood risk, boundaries, access</td>
+<td data-label="Typical tools">Pen and paper, QGIS</td>
+</tr>
+<tr>
+<td data-label="Step">2. Get data</td>
+<td data-label="What happens">Download free layers and add your own survey points</td>
+<td data-label="Typical tools">OS Data Hub, planning.data.gov.uk, Environment Agency</td>
+</tr>
+<tr>
+<td data-label="Step">3. Check coordinates</td>
+<td data-label="What happens">Identify each source CRS, then choose project CRS and transformations</td>
+<td data-label="Typical tools">QGIS project and layer settings</td>
+</tr>
+<tr>
+<td data-label="Step">4. Analyse</td>
+<td data-label="What happens">Overlay, measure, buffer and query</td>
+<td data-label="Typical tools">QGIS, GRASS, SAGA</td>
+</tr>
+<tr>
+<td data-label="Step">5. Collect</td>
+<td data-label="What happens">Take the project on site and record new points, photos and notes</td>
+<td data-label="Typical tools">QField, Mergin Maps</td>
+</tr>
+<tr>
+<td data-label="Step">6. Output</td>
+<td data-label="What happens">A printed map, PDF, GeoPackage or web map</td>
+<td data-label="Typical tools">QGIS print layouts, Leaflet</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check a known location before measuring or analysing anything. Misidentified coordinates, reversed latitude and longitude, old imagery and inaccurate source data can all cause a mismatch. Changing the project CRS does not repair those problems.</p>
+<hr>
+<h2 id="1-free-desktop-gis">1. Free desktop GIS</h2>
+<p>GitHub stars and last pushes were checked on 16 December 2026. None of the listed repositories was archived. SAGA's figure is for a mirror, so its older push date does not establish that the upstream project is inactive.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="1. Free desktop GIS (table 3)"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What it is</th>
+<th>Licence</th>
+<th>GitHub stars</th>
+<th>Last active</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Project"><strong><a href="https://qgis.org/">QGIS</a></strong></td>
+<td data-label="What it is">Free, open-source desktop GIS for Windows, macOS and Linux</td>
+<td data-label="Licence">GPL-2.0</td>
+<td data-label="GitHub stars">15,014</td>
+<td data-label="Last active">16 Dec 2026</td>
+<td data-label="Use it for">Mapping, analysis and print layouts</td>
+</tr>
+<tr>
+<td data-label="Project"><strong><a href="https://grass.osgeo.org/">GRASS</a></strong></td>
+<td data-label="What it is">Open-source geospatial processing engine</td>
+<td data-label="Licence">GPLv2 or later</td>
+<td data-label="GitHub stars">1,209</td>
+<td data-label="Last active">16 Dec 2026</td>
+<td data-label="Use it for">Raster, terrain and hydrology analysis</td>
+</tr>
+<tr>
+<td data-label="Project"><strong><a href="https://saga-gis.sourceforge.io/en/index.html">SAGA</a></strong></td>
+<td data-label="What it is">Terrain and raster analysis; upstream development is on SourceForge</td>
+<td data-label="Licence">GPL tools; LGPL API</td>
+<td data-label="GitHub stars">57 (mirror)</td>
+<td data-label="Last active">12 Jun 2025 (mirror)</td>
+<td data-label="Use it for">Terrain analysis and DEM processing</td>
+</tr>
+</tbody>
+</table></div>
+<p>QGIS Processing can call external tools, but availability depends on the installed providers and software. SAGA support is supplied through a separate provider such as <a href="https://plugins.qgis.org/plugins/processing_saga_nextgen/">Processing Saga NextGen</a>, which needs a compatible SAGA installation. Its maintainers warn that not every tool works fully. Test the algorithm you intend to use.</p>
+<p><strong>My take:</strong> start with QGIS's own tools. Add GRASS or SAGA when you can name the analysis you need, then retain the parameters and input files so you can repeat it.</p>
+<hr>
+<h2 id="2-qgis-plug-ins-worth-having">2. QGIS plug-ins worth having</h2>
+<p>Install plug-ins through QGIS's plug-in manager. Check the supported QGIS version as well as the release date. GitHub stars and last pushes were checked on 16 December 2026; none of these repositories was archived.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="2. QGIS plug-ins worth having (table 4)"><table>
+<thead>
+<tr>
+<th>Plug-in</th>
+<th>What it does</th>
+<th>Licence</th>
+<th>GitHub stars</th>
+<th>Last active</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Plug-in"><strong><a href="https://plugins.qgis.org/plugins/QuickOSM/">QuickOSM</a></strong></td>
+<td data-label="What it does">Fetches OpenStreetMap data through the Overpass API</td>
+<td data-label="Licence">GPL-2.0</td>
+<td data-label="GitHub stars">274</td>
+<td data-label="Last active">4 Dec 2026</td>
+<td data-label="Use it for">Roads, buildings and amenities around a site</td>
+</tr>
+<tr>
+<td data-label="Plug-in"><strong><a href="https://plugins.qgis.org/plugins/quick_map_services/">QuickMapServices</a></strong></td>
+<td data-label="What it does">Adds basemaps and map services</td>
+<td data-label="Licence">GPL-2.0</td>
+<td data-label="GitHub stars">196</td>
+<td data-label="Last active">9 Dec 2026</td>
+<td data-label="Use it for">Background maps, subject to the provider's terms</td>
+</tr>
+<tr>
+<td data-label="Plug-in"><strong><a href="https://plugins.qgis.org/plugins/Mergin/">Mergin Maps plug-in</a></strong></td>
+<td data-label="What it does">Syncs projects through a Mergin Maps service</td>
+<td data-label="Licence">GPL-3.0</td>
+<td data-label="GitHub stars">47</td>
+<td data-label="Last active">15 Dec 2026</td>
+<td data-label="Use it for">Field data collection workflow</td>
+</tr>
+<tr>
+<td data-label="Plug-in"><strong><a href="https://plugins.qgis.org/plugins/Qgis2threejs/">Qgis2threejs</a></strong></td>
+<td data-label="What it does">Exports 3D map views and web scenes</td>
+<td data-label="Licence">GPL-3.0</td>
+<td data-label="GitHub stars">658</td>
+<td data-label="Last active">Dec 2026</td>
+<td data-label="Use it for">3D terrain and LiDAR visuals</td>
+</tr>
+</tbody>
+</table></div>
+<p>QFieldSync prepares projects for QField. OpenStreetMap data is under the ODbL, with attribution and database obligations separate from the software licence. A background appearing in QuickMapServices does not establish permission to print it, redistribute it or cache it offline.</p>
+<p><strong>Tip:</strong> test a project copy when upgrading QGIS or a plug-in. A recent release can still be incompatible with the version installed on your field tablet or office computer.</p>
+<hr>
+<h2 id="3-field-data-collection-apps">3. Field data collection apps</h2>
+<p>These apps open prepared QGIS projects for recording points, photos and notes. GitHub stars and last pushes were checked on 16 December 2026; both app repositories were unarchived. The app licence and hosted service subscription are separate.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="3. Field data collection apps (table 5)"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>What it is</th>
+<th>Platforms</th>
+<th>Licence</th>
+<th>GitHub stars</th>
+<th>Last active</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="App"><strong><a href="https://qfield.org/">QField</a></strong></td>
+<td data-label="What it is">Field app built for QGIS, from OPENGIS.ch</td>
+<td data-label="Platforms">Android and iOS; other builds available</td>
+<td data-label="Licence">GPLv2 or later</td>
+<td data-label="GitHub stars">1,430</td>
+<td data-label="Last active">16 Dec 2026</td>
+<td data-label="Watch out for">QFieldCloud has a limited free Community plan and paid collaboration plans</td>
+</tr>
+<tr>
+<td data-label="App"><strong><a href="https://merginmaps.com/">Mergin Maps</a></strong></td>
+<td data-label="What it is">Field app, QGIS plug-in and sync service</td>
+<td data-label="Platforms">Android, iOS, Windows</td>
+<td data-label="Licence">GPL-2.0 (app)</td>
+<td data-label="GitHub stars">394</td>
+<td data-label="Last active">16 Dec 2026</td>
+<td data-label="Watch out for">Paid hosting after a trial for ordinary commercial users; self-hosted Community Edition available</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before leaving the office, switch the device to airplane mode and create a test feature with a photo. Close the app, reopen it and check the record. Reconnect and confirm that the office project receives the change. Online tiles and remote layers do not become available offline just because the project file is on the device.</p>
+<p>For shared projects, agree who can edit each record and how to resolve conflicts. Give each inspection an identifier; keep photographs tied to that identifier rather than relying on a pin's position alone.</p>
+<p>A tablet gives more room for forms, though it adds weight. Try your existing device before buying field hardware. Built-in positioning may suit approximate photo locations; centimetre work needs suitable survey equipment, corrections and independent checks. A rugged case does not improve positioning accuracy.</p>
+<p><strong>My take:</strong> try QField first for a QGIS workflow, then compare Mergin Maps if its team administration suits you. Test your actual receiver, correction service and project on site before relying on measured positions.</p>
+<hr>
+<h2 id="4-web-maps-and-gis-libraries-for-developers">4. Web maps and GIS libraries for developers</h2>
+<p>These are building blocks for developers. Stars and last pushes were checked on 16 December 2026; none of the listed repositories was archived. A free library does not include a hosted basemap, address search or unlimited tile traffic.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="4. Web maps and GIS libraries for developers (table 6)"><table>
+<thead>
+<tr>
+<th>Library</th>
+<th>What it is</th>
+<th>Licence</th>
+<th>GitHub stars</th>
+<th>Last active</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Library"><strong><a href="https://leafletjs.com/">Leaflet</a></strong></td>
+<td data-label="What it is">JavaScript library for interactive maps</td>
+<td data-label="Licence">BSD-2-Clause</td>
+<td data-label="GitHub stars">46,084</td>
+<td data-label="Last active">15 Dec 2026</td>
+<td data-label="Use it for">Web maps with markers and layers</td>
+</tr>
+<tr>
+<td data-label="Library"><strong><a href="https://openlayers.org/">OpenLayers</a></strong></td>
+<td data-label="What it is">Full-featured JavaScript mapping library</td>
+<td data-label="Licence">BSD-2-Clause</td>
+<td data-label="GitHub stars">12,708</td>
+<td data-label="Last active">Dec 2026</td>
+<td data-label="Use it for">Complex web GIS and projections</td>
+</tr>
+<tr>
+<td data-label="Library"><strong><a href="https://github.com/maplibre/maplibre-gl-js">MapLibre GL JS</a></strong></td>
+<td data-label="What it is">Vector map rendering in the browser</td>
+<td data-label="Licence">BSD-3-Clause, plus bundled notices</td>
+<td data-label="GitHub stars">12,337</td>
+<td data-label="Last active">16 Dec 2026</td>
+<td data-label="Use it for">Styled vector maps</td>
+</tr>
+<tr>
+<td data-label="Library"><strong><a href="https://github.com/OSGeo/gdal">GDAL</a></strong></td>
+<td data-label="What it is">Library and command-line tools to convert raster and vector formats</td>
+<td data-label="Licence">MIT</td>
+<td data-label="GitHub stars">6,214</td>
+<td data-label="Last active">Dec 2026</td>
+<td data-label="Use it for">Converting and reprojecting data</td>
+</tr>
+<tr>
+<td data-label="Library"><strong><a href="https://proj.org/en/stable/">PROJ</a></strong></td>
+<td data-label="What it is">Coordinate transformation library used inside QGIS and GDAL</td>
+<td data-label="Licence">MIT</td>
+<td data-label="GitHub stars">2,046</td>
+<td data-label="Last active">Dec 2026</td>
+<td data-label="Use it for">Datum and projection transformations</td>
+</tr>
+<tr>
+<td data-label="Library"><strong><a href="https://github.com/geopandas/geopandas">GeoPandas</a></strong></td>
+<td data-label="What it is">Python library for spatial data</td>
+<td data-label="Licence">BSD-3-Clause</td>
+<td data-label="GitHub stars">5,335</td>
+<td data-label="Last active">11 Dec 2026</td>
+<td data-label="Use it for">Scripting analysis of property and planning data</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>My take:</strong> choose the library after deciding how you will supply and license the data. If you're combining maps with property records, the <a href="https://dominic-bowkett.github.io/surveying-tech/uk-property-data-apis/">UK property data APIs guide</a> covers the data-access side.</p>
+<hr>
+<h2 id="5-free-uk-data-sources">5. Free UK data sources</h2>
+<p>Several sources use the Open Government Licence (OGL), which permits commercial reuse subject to its conditions. Coverage is not uniformly UK-wide. England-only datasets leave gaps in Wales, Scotland and Northern Ireland; an empty result is not evidence that a constraint is absent.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="5. Free UK data sources (table 7)"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What you get</th>
+<th>Licence</th>
+<th>Format and access</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Source">
+<strong><a href="https://osdatahub.os.uk/downloads/open">OS OpenData</a></strong> (OS Data Hub)</td>
+<td data-label="What you get">Ordnance Survey open mapping data for Great Britain</td>
+<td data-label="Licence">OGL v3.0 (check each product)</td>
+<td data-label="Format and access">Downloads and API through the OS Data Hub</td>
+<td data-label="Watch out for">Open products are less detailed than OS's licensed data</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://www.gov.uk/guidance/inspire-index-polygons-spatial-data">HM Land Registry INSPIRE Index Polygons</a></strong></td>
+<td data-label="What you get">Indicative registered freehold extents in England and Wales</td>
+<td data-label="Licence">Dataset-specific conditions, including third-party rights</td>
+<td data-label="Format and access">GML download</td>
+<td data-label="Watch out for">Not legal boundary positions; read linked conditions before reuse</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://www.planning.data.gov.uk/">planning.data.gov.uk</a></strong></td>
+<td data-label="What you get">Planning and housing datasets for England, including conservation areas and Article 4 directions</td>
+<td data-label="Licence">Check the individual dataset licence and source</td>
+<td data-label="Format and access">Search, downloads and API</td>
+<td data-label="Watch out for">Council coverage and completeness vary; verify with the authority</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://environment.data.gov.uk/survey">Environment Agency survey data (LiDAR)</a></strong></td>
+<td data-label="What you get">Height datasets covering England</td>
+<td data-label="Licence">Check selected dataset; EA open LiDAR uses OGL</td>
+<td data-label="Format and access">Defra download portal</td>
+<td data-label="Watch out for">Check survey date, resolution and whether it is a terrain or surface model</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://environment.data.gov.uk/flood-monitoring/doc/reference">Environment Agency flood data</a></strong></td>
+<td data-label="What you get">Flood mapping and live warnings/river-level data, primarily for England</td>
+<td data-label="Licence">Dataset terms; live API uses OGL</td>
+<td data-label="Format and access">Separate mapping datasets and monitoring API</td>
+<td data-label="Watch out for">Live warnings are not long-term property flood-risk assessments</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://opendata-historicengland.hub.arcgis.com/">Historic England open data</a></strong></td>
+<td data-label="What you get">Heritage designation datasets for England</td>
+<td data-label="Licence">Check each dataset and its attribution</td>
+<td data-label="Format and access">Open data hub</td>
+<td data-label="Watch out for">A point is not necessarily the full extent of a designation</td>
+</tr>
+<tr>
+<td data-label="Source"><strong><a href="https://get-energy-performance-data.communities.gov.uk/">EPC open data</a></strong></td>
+<td data-label="What you get">Certificates for England and Wales, including historical records</td>
+<td data-label="Licence">Published usage and licensing restrictions apply</td>
+<td data-label="Format and access">Search, downloads and developer API</td>
+<td data-label="Watch out for">Check address-data restrictions, record dates and superseded certificates</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tip:</strong> copy the attribution required by each publisher. Under <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a>, use the specified statement where supplied; the generic statement is the fallback. OGL wording does not replace separate OS, imagery or other third-party conditions.</p>
+<p>For each layer, keep the download date, source URL, coverage and licence beside the project. Save the version used for a report where the terms permit. A live web layer can change later, making an old conclusion difficult to reproduce.</p>
+<p>For terrain work, distinguish a digital terrain model (ground) from a digital surface model (including objects such as buildings and vegetation). Check the survey's date before treating a roof or embankment as current. Raster cell size describes the grid, not guaranteed vertical accuracy.</p>
+<hr>
+<h2 id="6-coordinate-systems-and-conversions">6. Coordinate systems and conversions</h2>
+<p>A coordinate reference system (CRS) tells the software what coordinate numbers mean. The source CRS, displayed project CRS and transformation between them are separate settings.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="6. Coordinate systems and conversions (table 8)"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>EPSG code</th>
+<th>Units</th>
+<th>Where you meet it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="System"><strong><a href="https://www.ordnancesurvey.co.uk/documents/resources/guide-coordinate-systems-great-britain.pdf">OSGB36 / British National Grid</a></strong></td>
+<td data-label="EPSG code">27700</td>
+<td data-label="Units">Metres (eastings and northings)</td>
+<td data-label="Where you meet it">Mapping in Great Britain; not a default for Northern Ireland</td>
+</tr>
+<tr>
+<td data-label="System"><strong>ETRS89</strong></td>
+<td data-label="EPSG code">4258 (geographic)</td>
+<td data-label="Units">Degrees</td>
+<td data-label="Where you meet it">The modern European datum; GNSS and newer UK data</td>
+</tr>
+<tr>
+<td data-label="System"><strong>WGS84</strong></td>
+<td data-label="EPSG code">4326</td>
+<td data-label="Units">Degrees</td>
+<td data-label="Where you meet it">GPS phones, web maps, GeoJSON</td>
+</tr>
+<tr>
+<td data-label="System"><strong>Web Mercator</strong></td>
+<td data-label="EPSG code">3857</td>
+<td data-label="Units">Metres</td>
+<td data-label="Where you meet it">Online map tiles (Google, OpenStreetMap-style)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A few rules that save trouble:</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="6. Coordinate systems and conversions (table 9)"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Rule">Use EPSG:27700 for appropriate Great Britain mapping</td>
+<td data-label="Why">A useful projected grid; also check measurement settings and source CRS</td>
+</tr>
+<tr>
+<td data-label="Rule">Don't confuse changing a layer's CRS with reprojecting it</td>
+<td data-label="Why">One tells QGIS what the data is; the other transforms it</td>
+</tr>
+<tr>
+<td data-label="Rule">Use the correct ETRS89 to OSGB36 transformation</td>
+<td data-label="Why">OSTN15 is the national grid transformation; a simple Helmert alternative is only about 3 m accuracy, per OS</td>
+</tr>
+<tr>
+<td data-label="Rule">Check coordinates when a layer lands in the wrong place</td>
+<td data-label="Why">CRS, axis order, units, georeferencing and source errors can all be responsible</td>
+</tr>
+</tbody>
+</table></div>
+<p>QGIS uses PROJ for coordinate transformations, but the appropriate grid files must be available. Ordnance Survey's <a href="https://www.ordnancesurvey.co.uk/documents/resources/guide-coordinate-systems-great-britain.pdf">coordinate-system guide</a> explains the reference systems, and its <a href="https://docs.os.uk/more-than-maps/a-guide-to-coordinate-systems-in-great-britain/from-one-coordinate-system-to-another-geodetic-transformations/national-grid-transformation-ostn15-etrs89-osgb36">OSTN15 documentation</a> explains the national transformation.</p>
+<p>Northern Ireland work may use Irish Grid or Irish Transverse Mercator: follow the supplied dataset and project specification. Do not assign EPSG:27700 to coordinates simply because the job is in the UK. Web Mercator is useful for web display, but its metre units do not make uncorrected map distances reliable ground distances.</p>
+<p>Height needs its own reference. A GNSS ellipsoidal height is not automatically an Ordnance Datum height. For precise work, check the horizontal reference frame, epoch, vertical datum and applicable geoid transformation.</p>
+<p><strong>My take:</strong> inspect QGIS's selected transformation and any missing-grid warning. Verify against known control. OSTN15 cannot improve inaccurate observations or turn a phone location into a surveyed point.</p>
+<hr>
+<h2 id="7-free-gis-vs-arcgis">7. Free GIS vs ArcGIS</h2>
+<p>Esri's <strong><a href="https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview">ArcGIS</a></strong> includes ArcGIS Pro on Windows and ArcGIS Online in a browser. Current purchasing is organised around user types; check which desktop level, extensions and service credits the proposed package includes.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="7. Free GIS vs ArcGIS (table 10)"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>QGIS and free tools</th>
+<th>ArcGIS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Question">Cost</td>
+<td data-label="QGIS and free tools">No QGIS software fee; data and hosting may cost extra</td>
+<td data-label="ArcGIS">Paid user types and services; request pricing for the required capabilities</td>
+</tr>
+<tr>
+<td data-label="Question">Platforms</td>
+<td data-label="QGIS and free tools">Windows, Mac, Linux</td>
+<td data-label="ArcGIS">ArcGIS Pro is Windows; ArcGIS Online runs in a browser</td>
+</tr>
+<tr>
+<td data-label="Question">Support</td>
+<td data-label="QGIS and free tools">Community, plus paid support from third parties</td>
+<td data-label="ArcGIS">Vendor support and training</td>
+</tr>
+<tr>
+<td data-label="Question">Extending it</td>
+<td data-label="QGIS and free tools">Plug-ins and Python</td>
+<td data-label="ArcGIS">Add-ins and Python</td>
+</tr>
+<tr>
+<td data-label="Question">Team and cloud features</td>
+<td data-label="QGIS and free tools">Mergin Maps or QFieldCloud style services</td>
+<td data-label="ArcGIS">Built into ArcGIS Online</td>
+</tr>
+<tr>
+<td data-label="Question">Client compatibility</td>
+<td data-label="QGIS and free tools">Agree data formats; native project files are not interchangeable</td>
+<td data-label="ArcGIS">Useful when the client requires Esri-specific projects or services</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>My take:</strong> QGIS is worth trying for site maps and constraints work. Compare ArcGIS when a contract specifies its deliverables or the team's existing systems depend on it. Paid support is also available around QGIS, so support alone does not force a move.</p>
+<hr>
+<h2 id="which-software-for-which-job">Which software for which job</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Which software for which job (table 11)"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Data from</th>
+<th>Tool</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Job">Is the property in a conservation area?</td>
+<td data-label="Data from">Planning data and the local authority</td>
+<td data-label="Tool">QGIS</td>
+<td data-label="Output">Dated map with source and coverage caveat</td>
+</tr>
+<tr>
+<td data-label="Job">Flood context for a survey report in England</td>
+<td data-label="Data from">Relevant Environment Agency dataset</td>
+<td data-label="Tool">QGIS</td>
+<td data-label="Output">Named risk layer and interpretation limits</td>
+</tr>
+<tr>
+<td data-label="Job">Plot survey points and photos on site</td>
+<td data-label="Data from">Own data</td>
+<td data-label="Tool">QField or Mergin Maps</td>
+<td data-label="Output">GeoPackage or CSV</td>
+</tr>
+<tr>
+<td data-label="Job">Show a site on a map in a report</td>
+<td data-label="Data from">OS OpenData</td>
+<td data-label="Tool">QGIS print layout</td>
+<td data-label="Output">PDF map</td>
+</tr>
+<tr>
+<td data-label="Job">Analyse terrain or LiDAR heights</td>
+<td data-label="Data from">EA LiDAR</td>
+<td data-label="Tool">QGIS with GRASS or SAGA tools</td>
+<td data-label="Output">Contours or height raster</td>
+</tr>
+<tr>
+<td data-label="Job">A map on your own website</td>
+<td data-label="Data from">Own data</td>
+<td data-label="Tool">Leaflet or OpenLayers</td>
+<td data-label="Output">Web page</td>
+</tr>
+<tr>
+<td data-label="Job">Portfolio-wide property analysis</td>
+<td data-label="Data from">EPC and planning data</td>
+<td data-label="Tool">QGIS or GeoPandas</td>
+<td data-label="Output">Table and map</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="data-formats-cheat-sheet">Data formats cheat sheet</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Data formats cheat sheet (table 12)"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>What it is</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Format"><strong>GeoPackage (.gpkg)</strong></td>
+<td data-label="What it is">Open, single-file spatial database</td>
+<td data-label="When to use it">A useful default for local vector layers</td>
+</tr>
+<tr>
+<td data-label="Format"><strong>Shapefile</strong></td>
+<td data-label="What it is">Older multi-file vector format</td>
+<td data-label="When to use it">Sharing with people who still ask for it</td>
+</tr>
+<tr>
+<td data-label="Format"><strong>GeoJSON</strong></td>
+<td data-label="What it is">Text vector format; standard coordinates are WGS84 longitude, latitude</td>
+<td data-label="When to use it">Web maps and developers</td>
+</tr>
+<tr>
+<td data-label="Format"><strong>GML</strong></td>
+<td data-label="What it is">XML-based vector format</td>
+<td data-label="When to use it">Land Registry INSPIRE downloads</td>
+</tr>
+<tr>
+<td data-label="Format"><strong>GeoTIFF</strong></td>
+<td data-label="What it is">Image with location, for rasters</td>
+<td data-label="When to use it">LiDAR height models and aerial images</td>
+</tr>
+<tr>
+<td data-label="Format"><strong>CSV with coordinates</strong></td>
+<td data-label="What it is">Table with easting and northing columns</td>
+<td data-label="When to use it">Importing survey points</td>
+</tr>
+<tr>
+<td data-label="Format"><strong>KML / GPX</strong></td>
+<td data-label="What it is">Google Earth and GPS track formats</td>
+<td data-label="When to use it">Phone tracks and quick sharing</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="rough-cost-bands">Rough cost bands</h2>
+<p>Compare the software fee with hosting, storage and support costs. Obtain a current quote for the users and services you need.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Rough cost bands (table 13)"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Roughly</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Band">Free software</td>
+<td data-label="Roughly">No software licence fee</td>
+<td data-label="Examples">QGIS, GRASS, SAGA, Leaflet, OpenLayers, QField app</td>
+</tr>
+<tr>
+<td data-label="Band">Free software, hosted service</td>
+<td data-label="Roughly">Limited free plans through paid individual/team subscriptions</td>
+<td data-label="Examples">Compare QFieldCloud and Mergin Maps quotas and collaboration terms</td>
+</tr>
+<tr>
+<td data-label="Band">Commercial desktop and online GIS</td>
+<td data-label="Roughly">Recurring per-user and service costs</td>
+<td data-label="Examples">ArcGIS user types, extensions and credits; obtain a current quote</td>
+</tr>
+<tr>
+<td data-label="Band">Survey-grade GNSS hardware</td>
+<td data-label="Roughly">Hardware purchase, separate from software</td>
+<td data-label="Examples">External GNSS receivers (not covered here)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="choosing-checklist">Choosing checklist</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Choosing checklist (table 14)"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Question">Is the data licence OK for client work?</td>
+<td data-label="Why it matters">OGL usually is, but some datasets add conditions</td>
+</tr>
+<tr>
+<td data-label="Question">Are source CRS and transformations correct?</td>
+<td data-label="Why it matters">A project display setting alone cannot fix incorrect coordinates</td>
+</tr>
+<tr>
+<td data-label="Question">Does the field app work offline?</td>
+<td data-label="Why it matters">Rural sites often have no signal</td>
+</tr>
+<tr>
+<td data-label="Question">What accuracy do I need?</td>
+<td data-label="Why it matters">A phone GPS is metres, not centimetres</td>
+</tr>
+<tr>
+<td data-label="Question">Who else needs to open the project?</td>
+<td data-label="Why it matters">Agree data format, styles, attachments and a reference PDF</td>
+</tr>
+<tr>
+<td data-label="Question">Is the plug-in or app still maintained?</td>
+<td data-label="Why it matters">Check compatibility before upgrading QGIS</td>
+</tr>
+<tr>
+<td data-label="Question">Do I need a paid tool because a client names it?</td>
+<td data-label="Why it matters">Some tenders specify ArcGIS</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="faq">FAQ</h2>
+<p><strong>What is the best free GIS software?</strong>
+I'd start with QGIS. It permits commercial work, runs on Windows, macOS and Linux, and handles many common vector and raster formats. Check any specialist input format on a sample before committing.</p>
+<p><strong>Is QGIS really free for commercial work?</strong>
+Yes. It is open source under the GPL, so you can use it on paid work. Check the licence of each dataset you load, because that is separate.</p>
+<p><strong>What is the best free GIS for a surveyor?</strong>
+QGIS with UK open data, plus QField or Mergin Maps if you collect data on site.</p>
+<p><strong>Where can I get free UK map data?</strong>
+OS OpenData from the OS Data Hub, HM Land Registry INSPIRE polygons, planning.data.gov.uk, Environment Agency LiDAR and flood data, and Historic England open data. See the table in section 5.</p>
+<p><strong>Why is my data in the wrong place?</strong>
+Check the source CRS, coordinate order and units first, then the transformation and georeferencing. In Great Britain, EPSG:27700 is often a suitable project CRS, but changing it cannot repair incorrectly labelled source data.</p>
+<p><strong>GIS or CAD?</strong>
+CAD draws precise geometry for buildings and drawings. GIS handles location and data across many places. For drawings, see the <a href="https://dominic-bowkett.github.io/surveying-tech/free-cad-software/">free CAD software guide</a>.</p>
+<hr>
+<h2 id="related-guides">Related guides</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Related guides (table 15)"><table>
+<thead>
+<tr>
+<th>Guide</th>
+<th>Useful if you are...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/lidar-software-for-surveyors/">Best LiDAR software for surveyors (2026)</a></td>
+<td data-label="Useful if you are...">Working with point clouds and terrain data</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/uk-property-data-apis/">Best UK property data APIs</a></td>
+<td data-label="Useful if you are...">Combining maps with EPC, planning and sales data</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/photogrammetry-software/">Best photogrammetry software (2026)</a></td>
+<td data-label="Useful if you are...">Making maps and models from photos</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://dominic-bowkett.github.io/surveying-tech/free-cad-software/">Best free CAD software for surveyors and architects (2026)</a></td>
+<td data-label="Useful if you are...">Drawing plans rather than mapping</td>
+</tr>
+<tr>
+<td data-label="Guide"><a href="https://www.dominicbowkett.com/journal/best-rugged-tablets/">Best rugged tablets for site</a></td>
+<td data-label="Useful if you are...">Choosing a field device</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="over-to-you">Over to you</h2>
+<ol>
+<li><strong>Which GIS tool and data sources do you use for surveying work, and what would you change?</strong></li>
+<li>Any app, plug-in or UK dataset I've missed or got wrong?</li>
+<li>Your best tip for keeping coordinate systems straight?</li>
+</ol>
+<p>I'll fold the best answers back into the post and credit you.</p>
+<p><em>Last checked: December 2026. Vendor-neutral: no software maker has paid to be included. Product names are trademarks of their owners.</em></p>
+
+<aside class="talk"><h2 id="comments">Comments and corrections</h2><p>This guide is also a GitHub discussion, so anyone can add their experience or put me right. <a class="button" href="https://github.com/Dominic-Bowkett/surveying-tech/discussions/8">Join the discussion on GitHub</a></p></aside>
+</article>
+</main>
+<footer class="site">
+  <p>Surveying Tech is written by <a href="https://www.dombowkett.com/">Dominic Bowkett</a>, a UK building surveyor and domestic energy assessor (RPSA). Vendor-neutral: no software maker pays to be included. As an Amazon Associate I earn from qualifying purchases; affiliate links are marked where they appear. Text shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names are trademarks of their owners.</p>
+  <p><a href="https://github.com/Dominic-Bowkett/surveying-tech">Source and discussions on GitHub</a></p>
+</footer>
+</body>
+</html>
